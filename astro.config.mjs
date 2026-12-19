@@ -6,6 +6,10 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
 	site: "https://eeshans.com",
 	output: "static",
+	server: {
+		host: "127.0.0.1",
+		port: 4321,
+	},
 	integrations: [
 		mdx(),
 		sitemap(),
@@ -44,5 +48,8 @@ export default defineConfig({
 	// `posts/**/index.html` and never match a real slug.
 	vite: {
 		plugins: [tailwindcss()],
+		server: {
+			strictPort: true,
+		},
 	},
 });

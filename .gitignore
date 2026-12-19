@@ -32,6 +32,7 @@ MCP.md
 .claude/
 .codex/
 internal-docs/
+internal-mockups/
 
 # local plugin tarballs
 *.tgz
