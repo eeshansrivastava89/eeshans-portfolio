@@ -5,31 +5,35 @@
   "packageManager": "pnpm@10.27.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "fonts:generate": "node scripts/generate-fonts.mjs",
+    "build": "astro build && node scripts/check-site.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "refresh:wordpress": "node scripts/refresh-wordpress.mjs",
     "refresh:substack": "node scripts/refresh-substack.mjs",
-    "refresh:goodreads": "node scripts/refresh-goodreads.mjs",
-    "deploy:worker": "cd workers/substack-proxy && wrangler deploy"
+    "deploy:worker": "cd workers/substack-proxy && wrangler deploy",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.6",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.4",
+    "astro": "^7.4.7",
     "cheerio": "^1.2.0",
-    "lucide-static": "^1.32.0",
+    "csv-parse": "^7.0.3",
     "simple-icons": "^16.28.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@emnapi/runtime": "1.11.3",
+    "@sveltia/cms": "5.12.0",
+    "lru-cache": "11.6.4",
+    "sirv": "^3.0.2",
     "typescript": "^5.9.3",
-    "wrangler": "^4.124.0"
+    "wrangler": "^4.124.0",
+    "yaml": "2.9.1"
   },
   "pnpm": {
     "overrides": {
@@ -42,7 +46,9 @@
       "js-yaml": "4.3.2",
       "source-map-js": "1.2.2",
       "zod": "4.6.7",
-      "postcss-selector-parser": "6.1.5"
+      "postcss-selector-parser": "6.1.5",
+      "css-what": "8.1.0",
+      "ws": "8.23.0"
     }
   }
 }

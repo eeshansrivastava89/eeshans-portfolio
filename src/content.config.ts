@@ -1,23 +1,15 @@
-import { defineCollection, reference } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { getSubstackPosts, renderPostHtml } from "./lib/substack";
 import { renderWordPressHtml } from "./lib/wordpress";
 
+import { yearOf } from "./lib/dates";
+import { projectSchema } from "./lib/projects";
+
 const projects = defineCollection({
-	loader: glob({ base: "src/content/projects", pattern: "**/*.{md,mdx}" }),
-	schema: z.object({
-		title: z.string(),
-		hook: z.string(),
-		description: z.string(),
-		date: z.coerce.date(),
-		featured: z.boolean().default(false),
-		liveUrl: z.string().url().optional(),
-		repoUrl: z.string().url().optional(),
-		videoWebm: z.string().optional(),
-		videoMp4: z.string().optional(),
-		videoPoster: z.string().optional(),
-	}),
+	loader: glob({ base: "src/content/projects", pattern: "*.md", generateId: ({ entry }) => entry.slice(0, -3) }),
+	schema: projectSchema,
 });
 
 const posts = defineCollection({
@@ -45,9 +37,9 @@ const posts = defineCollection({
 		title: z.string(),
 		createdAt: z.coerce.date(),
 		description: z.string().min(1),
-		coverImage: z.string().url().optional(),
+		coverImage: z.url({ protocol: /^https?$/ }).optional(),
 		source: z.enum(["substack", "manual"]).default("substack"),
-			externalUrl: z.string().url().optional(),
+		externalUrl: z.url({ protocol: /^https?$/ }).optional(),
 		tags: z.array(z.object({ name: z.string(), slug: z.string() })).default([]),
 		body: z.string().default(""),
 		draft: z.boolean().default(false),
@@ -67,11 +59,11 @@ const blog = defineCollection({
 	schema: z
 		.object({
 			title: z.string(),
-			link: z.string().url(),
+			link: z.url({ protocol: /^https?$/ }),
 			date: z.coerce.date(),
 			excerpt: z.string().default(""),
 			content: z.string().default(""),
-			coverImage: z.string().url().optional(),
+			coverImage: z.url({ protocol: /^https?$/ }).optional(),
 			categories: z.array(z.object({ name: z.string(), slug: z.string() })).default([]),
 			likeCount: z.number().int().nonnegative().default(0),
 			commentCount: z.number().int().nonnegative().default(0),
@@ -87,7 +79,7 @@ const blog = defineCollection({
 			// Image-only posts (drawings) have no excerpt; share cards and
 			// search snippets still need a sentence
 			description:
-				excerpt || `${post.title}, from Eeshan's Blog (${date.getUTCFullYear()}).`,
+				excerpt || `${post.title}, from Eeshan's Blog (${yearOf(date)}).`,
 			externalUrl: link,
 			source: "wordpress" as const,
 			body: renderWordPressHtml(content, deadMedia, link),
@@ -101,7 +93,7 @@ const experience = defineCollection({
 		title: z.string(),
 		company: z.string(),
 		description: z.string().optional(),
-		logo: z.string().optional(),
+		logo: z.string().regex(/^[\w-]+\.(?:png|svg|jpe?g|webp)$/).optional(),
 		type: z.enum(["work", "education"]).default("work"),
 		order: z.number().default(0),
 	}),
@@ -111,14 +103,14 @@ const impact = defineCollection({
 	loader: glob({ base: "src/content/impact", pattern: "**/*.{md,mdx}" }),
 	schema: z.object({
 		title: z.string(),
-		icon: z.string(),
+		icon: z.string().optional(),
 		visible: z.boolean().default(true),
 		order: z.number().default(0),
 		items: z.array(
 			z.object({
 				text: z.string(),
 				meta: z.string().optional(),
-				link: z.string().url().optional(),
+				link: z.url({ protocol: /^https?$/ }).optional(),
 				linkType: z.enum(["web", "spotify", "youtube", "linkedin", "github"]).optional(),
 			}),
 		),

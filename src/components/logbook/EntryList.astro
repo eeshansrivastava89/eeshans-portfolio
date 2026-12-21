@@ -1,0 +1,15 @@
+---
+import type { Entry } from "@/data/writing";
+import EntryRow from "./EntryRow.astro";
+import YearRail from "./YearRail.astro";
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+const groups = Map.groupBy(entries, entry => entry.year);
+---
+{Array.from(groups, ([year, posts]) =>
+	<YearRail {year} summary={`${posts.length} ${posts.length === 1 ? "entry" : "entries"}`}>
+		{posts.map(({topics, excerpt, ...entry}) =>
+			<EntryRow {...entry} topics={topics.map(t => t.slug)} />
+		)}
+	</YearRail>
+)}

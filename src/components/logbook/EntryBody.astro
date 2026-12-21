@@ -1,0 +1,7 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+interface Props { entry: CollectionEntry<"experience" | "projects"> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<div class="prose"><Content /></div>

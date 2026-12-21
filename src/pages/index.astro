@@ -1,103 +1,74 @@
 ---
-import { tracked } from "@/lib/analytics";
-import BaseLayout from "@/layouts/Base.astro";
-import Sidebar from "@/components/Sidebar.astro";
-import ProjectCardContent from "@/components/ProjectCardContent.astro";
-import FollowButton from "@/components/FollowButton.astro";
+import Shell from "@/layouts/Shell.astro";
+import { site, pageTitle } from "@/data/settings";
 import { siteConfig } from "@/data/config";
-import { getProjects, getVisiblePosts, getBlogPosts, formatDate } from "@/data/content";
-import { SUBSTACK_SUBSCRIBE_URL } from "@/lib/substack";
-import { WORDPRESS_FOLLOW_URL } from "@/lib/wordpress";
+import { allWriting } from "@/data/writing";
+import { formatDate } from "@/lib/dates";
+import { getProjects } from "@/data/content";
+import { finished, feature, featureLabel, asOf } from "@/data/reading";
+import { tracked } from "@/lib/analytics";
+import FollowButton from "@/components/FollowButton.astro";
+import SocialIcons from "@/components/logbook/SocialIcons.astro";
+import EntryRow from "@/components/logbook/EntryRow.astro";
+import ProjectCover from "@/components/logbook/ProjectCover.astro";
+import ProjectMeta from "@/components/logbook/ProjectMeta.astro";
+import BookCover from "@/components/logbook/BookCover.astro";
 
-const projects = await getProjects();
-const posts = await getVisiblePosts();
-const blogPosts = await getBlogPosts();
-
-const topProjects = projects.slice(0, siteConfig.homepage.projectItems);
-
+const [{ projects, home }, entries] = await Promise.all([getProjects(), allWriting()]);
+const latest = entries.slice(0, 3);
+const other = entries.find(p => p.feed !== latest[0]?.feed);
+if (other && !latest.includes(other)) latest[2] = other;
+const [book] = feature;
+const recent = finished.filter(b => b !== book).slice(0, 6);
 ---
-
-<BaseLayout title={siteConfig.title} description={siteConfig.hero.metaDescription}>
-	<section class="hero-band">
-		<img class="hero-photo" src="/images/art-profile-eeshan.jpeg" alt="Eeshan Srivastava" width="128" height="128" />
-		<div>
-			<h1 class="hero-name">{siteConfig.hero.headline}</h1>
-			<p class="hero-line">{siteConfig.hero.pitch}</p>
+<Shell description={site.hero.metaDescription}>
+	<header class="home-head">
+		<h1 class="home-title">{site.hero.headline}</h1>
+		<p class="home-pitch">{site.hero.pitch}</p>
+		<div class="home-actions">
+			<a class="button" href="/about/">{site.hero.about} <span aria-hidden="true">→</span></a>
+			{siteConfig.subscribe.map(({ feed, href }) =>
+				<FollowButton {feed} {href} label={site.hero[feed]} placement="hero" />
+			)}
+			<SocialIcons />
+		</div>
+	</header>
+	<section class="section">
+		<div class="section-head"><h2>{pageTitle("writing")}</h2><a class="more" href="/writing/">All {entries.length} entries →</a></div>
+		<div class="entries-dated">
+			{latest.map(({ topics, ...entry }) => <EntryRow {...entry} fullDate placement="home_feed" />)}
 		</div>
 	</section>
-
-	<div class="layout">
-		<Sidebar />
-
-		<div class="main flex min-w-0 flex-col gap-4">
-			<div class="panel" style="--order: 2">
-				<div class="ph">
-					<h2>Technical Writing</h2>
-					<span class="ph-links">
-						<a href="/writing">all {posts.length} →</a>
-					</span>
-				</div>
-				<div class="follow-row">
-					<FollowButton feed="substack" href={SUBSTACK_SUBSCRIBE_URL} label="Follow on Substack" />
-				</div>
-				<div class="pb feed">
-					{posts.slice(0, siteConfig.homepage.feedItems).map((post, i) => (
-						<a
-							class:list={["item", i === 0 && "is-new"]}
-							href={`/writing/${post.id}`}
-							{...tracked("content_clicked", { content_type: "writing", placement: "home_feed", slug: post.id })}
-						>
-							<span class="d">{formatDate(post.data.createdAt)}</span>
-							<span class="t">{post.data.title}{i === 0 && <span class="new-tag">New</span>}</span>
-						</a>
-					))}
-				</div>
-			</div>
-
-			<div class="panel" style="--order: 3">
-				<div class="ph">
-					<h2>Personal Blog</h2>
-					<span class="ph-links">
-						<a href="/blog">all {blogPosts.length} →</a>
-					</span>
-				</div>
-				<div class="follow-row">
-					<FollowButton feed="wordpress" href={WORDPRESS_FOLLOW_URL} label="Follow on WordPress" />
-				</div>
-				<div class="pb feed">
-					{blogPosts.slice(0, siteConfig.homepage.feedItems).map((post, i) => (
-						<a
-							class:list={["item", i === 0 && "is-new"]}
-							href={`/blog/${post.id}`}
-							{...tracked("content_clicked", { content_type: "blog", placement: "home_feed", slug: post.id })}
-						>
-							<span class="d">{formatDate(post.data.createdAt)}</span>
-							<span class="t">{post.data.title}{i === 0 && <span class="new-tag">New</span>}</span>
-						</a>
-					))}
-				</div>
-			</div>
-
-			<div class="panel" style="--order: 4">
-				<div class="ph">
-					<h2>Projects</h2>
-					<span class="ph-links"><a href="/projects">all →</a></span>
-				</div>
-				<div class="project-grid">
-					{topProjects.map((project) => (
-						<ProjectCardContent
-							title={project.data.title}
-							hook={project.data.hook}
-							liveUrl={project.data.liveUrl}
-							repoUrl={project.data.repoUrl}
-							videoWebm={project.data.videoWebm}
-							videoMp4={project.data.videoMp4}
-							videoPoster={project.data.videoPoster}
-							compact
-						/>
-					))}
-				</div>
-			</div>
+	<section class="section">
+		<div class="section-head"><h2>{site.selectedHeading}</h2><a class="more" href="/projects/">All {projects.length} projects →</a></div>
+		{home.map(p => <a class="work-item" href={`/projects/#${p.id}`}
+			{...tracked("project_clicked", { project: p.title, placement: "home", link_type: "detail" })}>
+			<span class="work-shot"><ProjectCover {...p} /></span>
+			<span class="work-copy">
+				<span class="work-name">{p.title}</span>
+				<span class="work-tagline">{p.tagline}</span>
+				<span class="work-meta"><ProjectMeta {...p} /></span>
+			</span>
+			<span class="work-arrow" aria-hidden="true">→</span>
+		</a>)}
+	</section>
+	{book && <section class="section">
+		<div class="section-head"><h2>{pageTitle("books")}</h2><a class="more" href="/books/">The bookshelf →</a></div>
+		<div class="reading-feature">
+			<a class="reading-current" href={`/books/#${book.key}`}>
+				<span class="reading-cover"><BookCover {book}/></span>
+				<span class="reading-copy">
+					<span class="reading-label">{featureLabel} · {formatDate(asOf)}</span>
+					<span class="reading-title">{book.short}</span>
+					<span class="reading-author">{book.author}</span>
+				</span>
+			</a>
+			{recent.length > 0 && <div class="reading-recent">
+				<span class="reading-label">{site.recentHeading}</span>
+				<div class="mini-covers">{recent.map(b =>
+					<a href={`/books/#${b.key}`} aria-label={`${b.short} by ${b.author}`}><BookCover book={b}/></a>
+				)}</div>
+			</div>}
 		</div>
-	</div>
-</BaseLayout>
+	</section>}
+</Shell>

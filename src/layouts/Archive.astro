@@ -1,0 +1,30 @@
+---
+import Shell from "./Shell.astro";
+import { site } from "@/data/settings";
+import { siteConfig } from "@/data/config";
+import { feedKeys, type archivePaths } from "@/data/writing";
+import ArchiveLinks from "@/components/logbook/ArchiveLinks.astro";
+import EntryList from "@/components/logbook/EntryList.astro";
+import FollowButton from "@/components/FollowButton.astro";
+
+type Props = Awaited<ReturnType<typeof archivePaths>>[number]["props"];
+const { feed, entries, links, link } = Astro.props;
+const source = feedKeys[feed];
+const { href } = siteConfig.subscribe.find(s => s.feed === source)!;
+const label = site.channels[feed];
+const title = `${label} · ${link.label}`;
+---
+<Shell active="writing" {title} description={`${title} — ${link.count} articles by ${siteConfig.author}`}>
+	<header class="page-head">
+		<div class="page-head-row">
+			<div>
+				<a class="back" href={feed === "blog" ? "/blog/" : "/writing/?source=writing"}>← {label}</a>
+				<h1 class="title">{link.label}</h1>
+			</div>
+			<FollowButton feed={source} {href} label={site.writing[source]} />
+		</div>
+	</header>
+	<EntryList {entries} />
+	<ArchiveLinks {links} label={`${label} archives`} />
+</Shell>
+<style>.back { display: inline-block; margin-bottom: 18px; font-size: 14px; }</style>

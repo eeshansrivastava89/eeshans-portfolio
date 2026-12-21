@@ -1,0 +1,40 @@
+---
+import Icon from "../Icon.astro";
+import { siteConfig } from "@/data/config";
+import { tracked } from "@/lib/analytics";
+import { site } from "@/data/settings";
+---
+<footer class="foot">
+	<div class="wrap">
+		<div class="foot-grid">
+			<div class="foot-intro">
+				<p class="foot-name">{siteConfig.author}</p>
+				<p class="foot-blurb">{siteConfig.description}</p>
+			</div>
+			<div>
+				<h2 class="foot-h">{site.footerHeadings.follow}</h2>
+				<ul class="foot-list">
+					{siteConfig.subscribe.map(({ feed, href, kicker }) => (
+						<li><a class={`foot-feed-${feed}`} {href} target="_blank" rel="noopener noreferrer"
+							{...tracked("subscribe_clicked", { channel: feed, placement: "footer" })}>
+							<b><span class="foot-icon" aria-hidden="true"><Icon name={feed} /></span>
+								{kicker}<span class="foot-arrow" aria-hidden="true">↗</span></b>
+							<span class="foot-desc">{site.footerDescriptions[feed]}</span>
+						</a></li>
+					))}
+				</ul>
+			</div>
+			<div>
+				<h2 class="foot-h">{site.footerHeadings.elsewhere}</h2>
+				<ul class="socials">
+					{siteConfig.socials.map(({key, href, label}) => (
+						<li><a {href} target="_blank" rel="noopener noreferrer"
+							{...tracked("social_clicked", {network: key, placement: "footer"})}>
+							<Icon name={key} />{label}<span aria-hidden="true">↗</span>
+						</a></li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>

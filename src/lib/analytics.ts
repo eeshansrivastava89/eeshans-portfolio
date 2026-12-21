@@ -2,7 +2,7 @@
  * Analytics taxonomy — the single place event names and their properties live.
  *
  * Components spread `tracked(...)` onto an element; one delegated listener in
- * `Base.astro` turns the attributes into a PostHog event. `track(...)` is for
+ * `ClickAnalytics.astro` turns the attributes into a PostHog event. `track(...)` is for
  * client-side code that has no element to attach to.
  */
 

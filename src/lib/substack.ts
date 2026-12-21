@@ -39,9 +39,9 @@ export function renderPostHtml(html: string): string {
 	// isDocument=false: keep fragment mode so $.html() returns the body fragment
 	const $ = cheerio.load(html, null, false);
 
-	// Subscribe CTAs — the post page renders its own SubscribeBox
+	// Subscribe CTAs — site-wide follow links are rendered separately
 	$(
-		".subscription-widget-wrap, .subscription-widget-wrap-editor, p.button-wrapper",
+		".subscription-widget-wrap, .subscription-widget-wrap-editor, p.button-wrapper, .image-link-expand, button.restack-image, button.view-image",
 	).remove();
 
 	// Third-party embed scripts (e.g. Datawrapper auto-resize) — never run

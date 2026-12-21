@@ -1,13 +1,11 @@
 ---
-import BaseLayout from "@/layouts/Base.astro";
+import Shell from "@/layouts/Shell.astro";
 ---
-
-<BaseLayout title="404 Not Found">
-	<div class="flex flex-col items-center justify-center py-24">
-		<h1 class="text-[5rem] font-extrabold tracking-[-0.02em] text-accent leading-none">404</h1>
-		<p class="mt-4 text-reading text-text-soft">Page Not Found</p>
-		<a href="/" class="mt-6 text-meta text-accent transition-colors hover:text-accent-2">
-			← Back home
-		</a>
-	</div>
-</BaseLayout>
+<Shell title="Page Not Found">
+	<header class="page-head">
+		<h1 class="title">404</h1>
+		<p class="lede">Page Not Found</p>
+		<a class="text-link" href="/">← Back home</a>
+	</header>
+</Shell>
+<style>.text-link { margin-top: 24px; }</style>

@@ -1,0 +1,14 @@
+---
+import { siteConfig } from "@/data/config";
+import { tracked } from "@/lib/analytics";
+import Icon from "../Icon.astro";
+
+const networks = ["linkedin", "github", "twitter"] as const;
+const profiles = networks.map(network => siteConfig.socials.find(s => s.key === network)!);
+---
+<div class="social-icons">
+	{profiles.map(({ key, href, label }) => (
+		<a {href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer"
+			{...tracked("social_clicked", { network: key, placement: "hero" })}><Icon name={key} /></a>
+	))}
+</div>

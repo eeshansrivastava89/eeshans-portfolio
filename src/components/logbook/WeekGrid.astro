@@ -1,0 +1,114 @@
+---
+import type { ComponentProps } from "astro/types";
+import type { WeekAxis } from "@/lib/weeks";
+import { tracked } from "@/lib/analytics";
+import Stage from "./Stage.astro";
+
+interface Row {
+	label: string;
+	values: number[];
+}
+type ProjectRow = Row & ComponentProps<typeof Stage> & { id: string };
+type Props = { axis: WeekAxis } & (
+	| { kind: "calendar"; rows: Row[] }
+	| { kind: "timeline"; rows: ProjectRow[] }
+);
+const { axis, rows, kind } = Astro.props;
+const calendar = kind === "calendar";
+if (calendar && rows.length !== 7) throw new Error("Expected seven calendar rows");
+for (const [index, row] of rows.entries()) {
+	const expected = calendar ? Math.ceil((axis.dates.length - index) / 7) : axis.ticks.length;
+	if (row.values.length !== expected || row.values.some(n => !Number.isSafeInteger(n) || n < 0)) {
+		throw new Error(`Expected ${expected} weekly counts for ${row.label}`);
+	}
+}
+const max = Math.max(1, ...rows.flatMap(row => row.values));
+const unit = calendar ? "contribution" : "commit";
+---
+<div class:list={["week-grid", {calendar}]} data-list={calendar ? undefined : ""}>
+	<span class="grid-tip" aria-hidden="true" hidden></span>
+	<div class="g-axis" aria-hidden="true">
+		<span></span>
+		<span class="g-ticks">
+			{axis.ticks.map(({label, quarter}) => <span class:list={["strip-axis", {quarter}]}>{label}</span>)}
+		</span>
+	</div>
+	{rows.map((row, index) => {
+		const project = "id" in row ? row : null;
+		const previous = rows[index - 1];
+		const heading = project && (!previous || !("stage" in previous) || previous.stage.key !== project.stage.key);
+		const showLabel = !calendar || index % 2 === 0;
+		const total = row.values.reduce((sum, n) => sum + n, 0);
+		const RowTag = project ? "button" : "div";
+		return <>
+			{heading && <h3 class="group-h"><Stage stage={project.stage} />
+				<b>{kind === "timeline" && rows.filter(r => r.stage.key === project.stage.key).length}</b>
+			</h3>}
+			<RowTag class="g-row" type={project ? "button" : undefined} data-detail={project?.id}
+				aria-haspopup={project ? "dialog" : undefined} title={project?.label}
+				{...(project && tracked("project_clicked", { project: project.label, placement: "timeline", link_type: "detail" }))}>
+				<span class="g-label">{showLabel && row.label}</span>
+				<span class="g-track">
+					{row.values.map((n, week) => (
+						<i class:list={[calendar ? "cell" : "gseg", {on: n > 0}]}
+							style={n ? {"--t": (Math.log1p(n) / Math.log1p(max)).toFixed(3)} : undefined}
+							data-value={calendar ? week * 7 + index : undefined}
+							data-tip={`${axis.labels[week * 7 + (calendar ? index : 0)]}: ${n} ${unit}${n === 1 ? "" : "s"}`} />
+					))}
+				</span>
+				<span class="g-total">{showLabel && <>{total || calendar ? total.toLocaleString("en-US") : "—"}<span class="visually-hidden"> {unit}{total === 1 ? "" : "s"}</span></>}</span>
+			</RowTag>
+		</>;
+	})}
+</div>
+<script>
+	for (const grid of document.querySelectorAll<HTMLElement>(".week-grid")) {
+		const tip = grid.querySelector<HTMLElement>(".grid-tip")!;
+		const dates = [...grid.querySelectorAll<HTMLElement>("[data-value]")].sort((a, b) => Number(a.dataset.value) - Number(b.dataset.value));
+		function inspect(cell: HTMLElement) {
+			grid.querySelector(".active")?.classList.remove("active");
+			cell.classList.add("active");
+			tip.textContent = cell.dataset.tip!;
+			tip.hidden = false;
+			tip.style.left = Math.max(0, Math.min(grid.clientWidth - tip.offsetWidth, cell.offsetLeft - tip.offsetWidth / 2)) + "px";
+			tip.style.top = cell.offsetTop - tip.offsetHeight - 5 + "px";
+			if (dates.length) {
+				grid.setAttribute("aria-valuenow", cell.dataset.value!);
+				grid.setAttribute("aria-valuetext", tip.textContent);
+			}
+		}
+		function clear() {
+			tip.hidden = true;
+			grid.querySelector(".active")?.classList.remove("active");
+		}
+		grid.addEventListener("pointerover", event => {
+			const cell = (event.target as Element).closest<HTMLElement>("[data-tip]");
+			if (cell) inspect(cell);
+			else clear();
+		});
+		grid.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") clear(); });
+		if (!dates.length) continue;
+		document.addEventListener("pointerdown", event => {
+			if (!grid.contains(event.target as Node)) clear();
+		});
+		const last = dates.length - 1;
+		grid.tabIndex = 0;
+		grid.setAttribute("role", "slider");
+		grid.setAttribute("aria-label", "Daily contributions");
+		grid.setAttribute("aria-valuemin", "0");
+		grid.setAttribute("aria-valuemax", String(last));
+		grid.setAttribute("aria-valuenow", String(last));
+		grid.setAttribute("aria-valuetext", dates[last].dataset.tip!);
+		const current = () => Number(grid.getAttribute("aria-valuenow"));
+		grid.onfocus = () => inspect(dates[current()]);
+		grid.onblur = clear;
+		grid.onkeydown = event => {
+			const day = current();
+			const keys: Record<string, number> = { ArrowLeft: day - 7, ArrowRight: day + 7, ArrowUp: day - 1, ArrowDown: day + 1, Home: 0, End: last };
+			if (event.key === "Escape") clear();
+			if (!Object.hasOwn(keys, event.key)) return;
+			event.preventDefault();
+			inspect(dates[Math.max(0, Math.min(last, keys[event.key]))]);
+		};
+	}
+</script>

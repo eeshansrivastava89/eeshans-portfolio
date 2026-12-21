@@ -14,10 +14,17 @@ node_modules/
 
 # Cache (substack snapshot is committed for offline builds, github-data is not)
 .cache/github-data.json
+.wrangler/
+**/.dev.vars*
+workers/
+cms/
 
 # Internal docs and mockups (not needed in production)
-internal_docs/
-mockups/
+internal-docs/
+internal-mockups/
+MEMORY.md
+tests/
+.pnpm-store/
 CONTENT.md
 AGENTS.md
 

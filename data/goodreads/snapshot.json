@@ -1,0 +1,2579 @@
+{
+  "fetchedAt": "2026-12-20T02:09:19.822Z",
+  "counts": {
+    "read": 64,
+    "currently-reading": 0,
+    "to-read": 195
+  },
+  "covers": {
+    "1": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1587697303l/1.jpg",
+    "33": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1566425108l/33.jpg",
+    "295": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1485248909l/295.jpg",
+    "865": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1483412266l/865.jpg",
+    "1303": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1694722764l/1303.jpg",
+    "1371": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1625333695l/1371.jpg",
+    "1420": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1351051208l/1420.jpg",
+    "1622": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327874534l/1622.jpg",
+    "1953": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1344922523l/1953.jpg",
+    "2547": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1355046521l/2547.jpg",
+    "2767": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1494279423l/2767.jpg",
+    "3636": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1342493368l/3636.jpg",
+    "3869": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1333578746l/3869.jpg",
+    "4069": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1535419394l/4069.jpg",
+    "4855": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1351266654l/4855.jpg",
+    "4866": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442129098l/4866.jpg",
+    "4934": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1427728126l/4934.jpg",
+    "5470": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348990566l/5470.jpg",
+    "5695": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524586008l/5695.jpg",
+    "5907": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1546071216l/5907.jpg",
+    "6656": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1657540227l/6656.jpg",
+    "6969": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1373627931l/6969.jpg",
+    "7126": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1724863997l/7126.jpg",
+    "7144": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1382846449l/7144.jpg",
+    "7613": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1424037542l/7613.jpg",
+    "8914": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1403194704l/8914.jpg",
+    "8921": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1355929358l/8921.jpg",
+    "9516": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1425871473l/9516.jpg",
+    "10310": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1794255316l/10310.jpg",
+    "12505": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1657539107l/12505.jpg",
+    "12749": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735845760l/12749.jpg",
+    "13006": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631505382l/13006.jpg",
+    "13470": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388431035l/13470.jpg",
+    "15881": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474169725l/15881.jpg",
+    "16387": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1358970388l/16387.jpg",
+    "17245": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1387151694l/17245.jpg",
+    "17690": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320399438l/17690.jpg",
+    "17744": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1714588269l/17744.jpg",
+    "17877": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327908745l/17877.jpg",
+    "18131": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1329061522l/18131.jpg",
+    "18135": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1629680008l/18135.jpg",
+    "18386": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663546974l/18386.jpg",
+    "18796": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1657567516l/18796.jpg",
+    "18823": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1349034475l/18823.jpg",
+    "19380": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1345060082l/19380.jpg",
+    "22435": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1435242004l/22435.jpg",
+    "23790": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388191320l/23790.jpg",
+    "25350": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1310984018l/25350.jpg",
+    "27297": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1721635193l/27297.jpg",
+    "27822": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388373138l/27822.jpg",
+    "28703": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328389098l/28703.jpg",
+    "28921": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327128714l/28921.jpg",
+    "29579": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1417900846l/29579.jpg",
+    "30289": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386925655l/30289.jpg",
+    "31548": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386924695l/31548.jpg",
+    "33600": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1333482282l/33600.jpg",
+    "39988": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388793265l/39988.jpg",
+    "52036": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1629378189l/52036.jpg",
+    "52828": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1402440627l/52828.jpg",
+    "56301": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1732758499l/56301.jpg",
+    "57854": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1520551258l/57854.jpg",
+    "57858": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386920607l/57858.jpg",
+    "61666": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1602082958l/61666.jpg",
+    "64710": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1585220820l/64710.jpg",
+    "70197": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1429841586l/70197.jpg",
+    "73945": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1212606317l/73945.jpg",
+    "74456": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1410140241l/74456.jpg",
+    "81959": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1632020500l/81959.jpg",
+    "87263": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1171102216l/87263.jpg",
+    "90078": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1416179522l/90078.jpg",
+    "90556": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1536767301l/90556.jpg",
+    "97401": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388803938l/97401.jpg",
+    "97413": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348218886l/97413.jpg",
+    "102868": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1519031842l/102868.jpg",
+    "104837": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347795799l/104837.jpg",
+    "136116": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1406764899l/136116.jpg",
+    "136251": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663805647l/136251.jpg",
+    "143877": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1410132490l/143877.jpg",
+    "143880": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1368426674l/143880.jpg",
+    "153875": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1223643548l/153875.jpg",
+    "154060": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348629338l/154060.jpg",
+    "158446": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347258939l/158446.jpg",
+    "161744": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1309209451l/161744.jpg",
+    "166997": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1742326950l/166997.jpg",
+    "168492": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348696432l/168492.jpg",
+    "170548": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1172378911l/170548.jpg",
+    "173961": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320411543l/173961.jpg",
+    "192221": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1349052024l/192221.jpg",
+    "279476": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1173377361l/279476.jpg",
+    "279614": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348182203l/279614.jpg",
+    "297673": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1391409748l/297673.jpg",
+    "356824": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1500471959l/356824.jpg",
+    "387749": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631079466l/387749.jpg",
+    "507157": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320404408l/507157.jpg",
+    "517518": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320553080l/517518.jpg",
+    "536955": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348386336l/536955.jpg",
+    "538605": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1450301107l/538605.jpg",
+    "547162": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1175702957l/547162.jpg",
+    "575602": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320547316l/575602.jpg",
+    "616118": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347525639l/616118.jpg",
+    "759945": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1404632064l/759945.jpg",
+    "780475": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348054374l/780475.jpg",
+    "827031": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1387665601l/827031.jpg",
+    "848514": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347572652l/848514.jpg",
+    "938105": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1387767649l/938105.jpg",
+    "957355": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348965344l/957355.jpg",
+    "1018396": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1234215940l/1018396.jpg",
+    "1328855": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1182787954l/1328855.jpg",
+    "1503869": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347387189l/1503869.jpg",
+    "1772910": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1450699039l/1772910.jpg",
+    "2072977": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1569168498l/2072977.jpg",
+    "2398761": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1397635651l/2398761.jpg",
+    "2548866": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1638479995l/2548866.jpg",
+    "4689508": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677796708l/4689508.jpg",
+    "4747044": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347577946l/4747044.jpg",
+    "5476538": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390186107l/5476538.jpg",
+    "6333213": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1330693712l/6333213.jpg",
+    "6593803": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328328557l/6593803.jpg",
+    "7252138": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347224858l/7252138.jpg",
+    "7305111": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390689480l/7305111.jpg",
+    "7834924": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348289315l/7834924.jpg",
+    "8049273": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348791881l/8049273.jpg",
+    "8131775": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1339600422l/8131775.jpg",
+    "8167094": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320431300l/8167094.jpg",
+    "8209822": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1394358046l/8209822.jpg",
+    "9216051": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1590093359l/9216051.jpg",
+    "9969571": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1500930947l/9969571.jpg",
+    "9976857": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1421265334l/9976857.jpg",
+    "9986453": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348905167l/9986453.jpg",
+    "10419011": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1356888979l/10419011.jpg",
+    "10630031": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328317985l/10630031.jpg",
+    "11051519": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1394257019l/11051519.jpg",
+    "11150549": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328330255l/11150549.jpg",
+    "11277531": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328333986l/11277531.jpg",
+    "11415156": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1305905324l/11415156.jpg",
+    "11419666": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328338622l/11419666.jpg",
+    "11486961": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1374042224l/11486961.jpg",
+    "11714276": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1580241571l/11714276.jpg",
+    "11803016": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1416592793l/11803016.jpg",
+    "12995406": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1360684088l/12995406.jpg",
+    "13139782": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328034118l/13139782.jpg",
+    "13152949": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1333577252l/13152949.jpg",
+    "13588356": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1337110319l/13588356.jpg",
+    "15705584": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1339691782l/15705584.jpg",
+    "15746753": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1350664231l/15746753.jpg",
+    "16250246": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1360568209l/16250246.jpg",
+    "17182396": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1415578488l/17182396.jpg",
+    "17331360": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1364845277l/17331360.jpg",
+    "17397466": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385132472l/17397466.jpg",
+    "17410835": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1361660403l/17410835.jpg",
+    "17448060": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1648491537l/17448060.jpg",
+    "17707825": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1369092545l/17707825.jpg",
+    "17897705": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1375061407l/17897705.jpg",
+    "17986418": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1395613778l/17986418.jpg",
+    "18045473": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1370617022l/18045473.jpg",
+    "18176747": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386609333l/18176747.jpg",
+    "18190743": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1558040742l/18190743.jpg",
+    "18211374": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1374042551l/18211374.jpg",
+    "18245960": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1396560452l/18245960.jpg",
+    "18396376": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1377779243l/18396376.jpg",
+    "18619526": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1384802879l/18619526.jpg",
+    "18623304": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1381889150l/18623304.jpg",
+    "18626853": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1383748681l/18626853.jpg",
+    "18627971": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1584716170l/18627971.jpg",
+    "18693655": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1575009552l/18693655.jpg",
+    "18858205": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1384881932l/18858205.jpg",
+    "18872660": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1384973862l/18872660.jpg",
+    "18875853": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385014849l/18875853.jpg",
+    "18878804": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393608636l/18878804.jpg",
+    "18881439": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1436945597l/18881439.jpg",
+    "18885331": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385129876l/18885331.jpg",
+    "18894032": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385173044l/18894032.jpg",
+    "18896462": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385179762l/18896462.jpg",
+    "18917677": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1417405794l/18917677.jpg",
+    "18951800": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385423989l/18951800.jpg",
+    "19011557": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1408925781l/19011557.jpg",
+    "19078760": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385883597l/19078760.jpg",
+    "19219050": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386284060l/19219050.jpg",
+    "19222676": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386294755l/19222676.jpg",
+    "19256975": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386409101l/19256975.jpg",
+    "19305150": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1400884998l/19305150.jpg",
+    "19320349": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1405296879l/19320349.jpg",
+    "19398490": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1440903901l/19398490.jpg",
+    "19430560": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386923880l/19430560.jpg",
+    "19496644": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1387182005l/19496644.jpg",
+    "19680728": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1389231203l/19680728.jpg",
+    "20457417": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1389068064l/20457417.jpg",
+    "20484692": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1389116883l/20484692.jpg",
+    "20622531": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390491433l/20622531.jpg",
+    "20932609": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393547191l/20932609.jpg",
+    "22466808": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1429871694l/22466808.jpg",
+    "22535404": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1403099143l/22535404.jpg",
+    "22823462": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1406474420l/22823462.jpg",
+    "23317538": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1641983383l/23317538.jpg",
+    "23500254": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1417188663l/23500254.jpg",
+    "23565833": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1433920659l/23565833.jpg",
+    "23621842": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1435499728l/23621842.jpg",
+    "23690483": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1419019062l/23690483.jpg",
+    "24365527": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1431032166l/24365527.jpg",
+    "25123858": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1436494864l/25123858.jpg",
+    "25324990": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1428547113l/25324990.jpg",
+    "25365325": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1429118155l/25365325.jpg",
+    "25523721": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1439585615l/25523721.jpg",
+    "26245270": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1463951925l/26245270.jpg",
+    "27068734": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1454284600l/27068734.jpg",
+    "27318490": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1446024007l/27318490.jpg",
+    "28686961": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1471280206l/28686961.jpg",
+    "28802599": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1454106732l/28802599.jpg",
+    "29069989": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1470734340l/29069989.jpg",
+    "29780253": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1473867911l/29780253.jpg",
+    "29965800": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1480903131l/29965800.jpg",
+    "30290554": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1464203553l/30290554.jpg",
+    "30809689": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1656684690l/30809689.jpg",
+    "32703696": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1476844394l/32703696.jpg",
+    "33395538": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1481859848l/33395538.jpg",
+    "33586211": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1482743042l/33586211.jpg",
+    "34066798": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1718915012l/34066798.jpg",
+    "34097767": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1485980135l/34097767.jpg",
+    "34945597": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1493013302l/34945597.jpg",
+    "34946912": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1525038557l/34946912.jpg",
+    "35209167": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1543862789l/35209167.jpg",
+    "35404398": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1511377677l/35404398.jpg",
+    "35522842": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1503667874l/35522842.jpg",
+    "35836148": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1501140529l/35836148.jpg",
+    "35855239": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1501422518l/35855239.jpg",
+    "36330113": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1506788540l/36330113.jpg",
+    "37559166": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524298784l/37559166.jpg",
+    "38228046": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1517186307l/38228046.jpg",
+    "39680002": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522355213l/39680002.jpg",
+    "40109367": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1541026732l/40109367.jpg",
+    "41016873": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1533075280l/41016873.jpg",
+    "42114208": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1538449821l/42114208.jpg",
+    "42635636": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1541441646l/42635636.jpg",
+    "42776244": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1542183307l/42776244.jpg",
+    "43305818": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1584555361l/43305818.jpg",
+    "43969296": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1549949519l/43969296.jpg",
+    "45443017": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1556858915l/45443017.jpg",
+    "45839193": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1557955566l/45839193.jpg",
+    "49241665": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1576372582l/49241665.jpg",
+    "49969341": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1564593636l/49969341._SX50_SY75_.jpg",
+    "50097326": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1577657942l/50097326.jpg",
+    "50926257": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1580699783l/50926257.jpg",
+    "51876297": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586544475l/51876297.jpg",
+    "52578297": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1602190253l/52578297.jpg",
+    "53442382": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1590856257l/53442382.jpg",
+    "53934413": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677348896l/53934413.jpg",
+    "54669924": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1595680660l/54669924.jpg",
+    "54906250": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1655684120l/54906250.jpg",
+    "55544581": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1601726053l/55544581.jpg",
+    "55742688": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1603166953l/55742688.jpg",
+    "55959725": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1605861680l/55959725.jpg",
+    "60726415": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1648738209l/60726415.jpg",
+    "62848151": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1664729391l/62848151.jpg",
+    "74982776": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1671748531l/74982776.jpg",
+    "75277781": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1671938366l/75277781.jpg",
+    "112974860": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1684815605l/112974860.jpg",
+    "114564955": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1676318692l/114564955.jpg",
+    "223339744": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1736249886l/223339744.jpg",
+    "232294916": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1745886420l/232294916.jpg"
+  },
+  "details": {
+    "1": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 3827649,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Scholastic Inc",
+      "editionYear": 2006
+    },
+    "33": {
+      "review": "One of the greatest books I have ever read. Tolkien's masterpiece has given me so much understanding of life. I have been raised on fairy tales, heroic stories and superhero cartoons. This book was right up my alley. The language was nothing less than beautiful and the attention to detail was masterful, especially the descriptions of geography. It was something I had never read before. Perfection in imagery.\n\nI loved it and I will read it again one day.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 755950,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Houghton Mifflin Harcourt",
+      "editionYear": 2005
+    },
+    "295": {
+      "review": "Purely entertaining and I could say this to be THE adventure book! Not a dull moment I could remember while reading this great book. The characters especially Silver and Hawkins are a legendary villain-hero pair. And you could learn a lot about sailing and seas and ships by reading Treasure Island. Wonderful read!",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 561002,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Kingfisher",
+      "editionYear": 2001
+    },
+    "865": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 3810479,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "HarperCollins",
+      "editionYear": 1993
+    },
+    "1303": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 250952,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Penguin Books",
+      "editionYear": 2000
+    },
+    "1371": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 546135,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Penguin Classics",
+      "editionYear": 1999
+    },
+    "1420": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1102796,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Cambridge University Press",
+      "editionYear": 2005
+    },
+    "1622": {
+      "review": "When it comes to Shakespeare, I always doubt if I would be able to understand his language. After all, he was the one who gave the English language over a thousand new words! But I always put my fearless cap on and just read away, feeling the words instead of thinking about them, and that’s where the joy of reading lies for me.\n\nA Midsummer Night’s Dream is a comedy. The theme could not have been more convivial, it was a mix of fantasy and romance. Set in Athens, where the occasion is the nuptial of a duke and his to-be wife. Along with this, we have four young people, sorting out their love problems, choosing the woods for a meeting place, the woods ruled by fairies!\n\nThe fairy lords Oberon and Titania have their own conflict. Oberon, with the help of his faithful Puck tries to teach Titania a lesson by using the powers of a magical flower, a flower whose essence once dropped on a person’s eyes, would love the first creature that those eyes see. The two couples get caught up in this web of magic, and confusion ensues, events take place just like in a dream.\n\nEvery dialogue is in the form of a beautiful poem, which is where the genius of Shakespeare stands out. And the whole story is full of fun, the ending too is a befitting, happy ending. The play is short, around 60 pages, so I would recommend my readers to experience this magical tale, a great classic, a beautiful work of art.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 598951,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "Simon & Schuster",
+      "editionYear": 2016
+    },
+    "1953": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1042574,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Penguin Books",
+      "editionYear": 2003
+    },
+    "2547": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 342861,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Rupa & Co",
+      "editionYear": 2003
+    },
+    "2767": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 277115,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Harper Perennial",
+      "editionYear": 1995
+    },
+    "3636": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2933430,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Ember",
+      "editionYear": 2006
+    },
+    "3869": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 497687,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Bantam Books",
+      "editionYear": 1998
+    },
+    "4069": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 959653,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Beacon Press",
+      "editionYear": 2006
+    },
+    "4855": {
+      "review": "Thoroughly enjoyed reading this gem of a book. A great many lessons also I learned on how to be more self-aware. Self-awareness is the key to not \"lingering on\".",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 9730,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Hard Press",
+      "editionYear": 2006
+    },
+    "4866": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 118806,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Gallery Books",
+      "editionYear": 2004
+    },
+    "4934": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 426627,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Farrar, Straus and Giroux",
+      "editionYear": 2002
+    },
+    "5470": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 5865350,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "New American Library",
+      "editionYear": 1950
+    },
+    "5695": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 69677,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Vintage",
+      "editionYear": 1995
+    },
+    "5907": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4690876,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Houghton Mifflin",
+      "editionYear": 2002
+    },
+    "6656": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 182270,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Everyman's Library",
+      "editionYear": 1995
+    },
+    "6969": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1036107,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Penguin Books",
+      "editionYear": 2003
+    },
+    "7126": {
+      "review": "It took me 4 months to read this 1200 page classic, on my phone using Aldiko Book Reader. Classic literature has always been my favorite, but I have never been able to read a book with too ‘heavy’ verbiage. Initially, I had to struggle with word meanings, as Alexandre Dumas displayed his prowess through beautiful usage of his vocabulary. Apart from the language, flawless grammar, and a style of writing worthy of a legendary writer, it was the story that gripped me from the start to the end.\nThis was a story of love, suffering, power and vengeance.\n\nThere is a hero, with a heart as gentle and pure as the princes of fairytales, who is about to get married to the love of his life. But we have villains, who out of envy, deceive him, tear him away from his perfect life, cast him into prison, where he suffers for fourteen years. He goes through hell and by the hand of providence, emerges as a god, sworn to take revenge on those who made him suffer.\nThe events, twists, turns, dialogues, depictions in this story are hair raising to say the least. Every character has been painted with exquisite detail. The end is glorious, better than what one would expect from a story of vengeance.\nI would recommend my dear readers to read this book once in your life, it is definitely worth it, if you enjoy literature that has a heart, that has passion, and above all, meaning.\nA quote to end this review…\n\nUntil the day God will deign to reveal the future to man, all human wisdom is contained in these two words, “Wait, and Hope”.",
+      "likes": 1,
+      "comments": 0,
+      "ratings": 1106524,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Penguin Classics",
+      "editionYear": 2003
+    },
+    "7144": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1187897,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Penguin",
+      "editionYear": 2002
+    },
+    "7613": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4896512,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Plume",
+      "editionYear": 2003
+    },
+    "8914": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 16307,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Vintage",
+      "editionYear": 2000
+    },
+    "8921": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 410713,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "Signet",
+      "editionYear": 2001
+    },
+    "9516": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 245305,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Pantheon",
+      "editionYear": 2004
+    },
+    "10310": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 8931,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Picador",
+      "editionYear": 2006
+    },
+    "12505": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 237789,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Modern Library",
+      "editionYear": 2003
+    },
+    "12749": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 72682,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Penguin Classics",
+      "editionYear": 2004
+    },
+    "13006": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 228429,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Oxford University Press",
+      "editionYear": 2002
+    },
+    "13470": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4689,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "HarperOne",
+      "editionYear": 1989
+    },
+    "15881": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4735158,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Arthur A. Levine Books",
+      "editionYear": 1999
+    },
+    "16387": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 28459,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "The Overlook Press",
+      "editionYear": 2003
+    },
+    "17245": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1589220,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Norton",
+      "editionYear": 1986
+    },
+    "17690": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 432732,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Vintage",
+      "editionYear": 2001
+    },
+    "17744": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 8826,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Graphics Press",
+      "editionYear": 2001
+    },
+    "17877": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 39666,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Dover Publications",
+      "editionYear": 2004
+    },
+    "18131": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1323417,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Yearling Books",
+      "editionYear": 1973
+    },
+    "18135": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2911063,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "Washington Square Press",
+      "editionYear": 2002
+    },
+    "18386": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 279040,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Waking Lion Press",
+      "editionYear": 2006
+    },
+    "18796": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 14751,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Modern Library",
+      "editionYear": 2003
+    },
+    "18823": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 7861,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Filiquarian Publishing, LLC.",
+      "editionYear": 2006
+    },
+    "19380": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 317044,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Dover Publications, Incorporated",
+      "editionYear": 1991
+    },
+    "22435": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 41842,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Alfred Knopf",
+      "editionYear": 2004
+    },
+    "23790": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2887,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "W. W. Norton & Company",
+      "editionYear": 1979
+    },
+    "25350": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 113577,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "HarperCollins",
+      "editionYear": 2005
+    },
+    "27297": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 25188,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Penguin Books Ltd",
+      "editionYear": 1998
+    },
+    "27822": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 74241,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Oxford University Press",
+      "editionYear": 1998
+    },
+    "28703": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 19764,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Picador",
+      "editionYear": 2003
+    },
+    "28921": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 396735,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Faber & Faber",
+      "editionYear": 2005
+    },
+    "29579": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 622341,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Bantam",
+      "editionYear": 2004
+    },
+    "30289": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 233820,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Penguin Classics",
+      "editionYear": 2003
+    },
+    "31548": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 63962,
+      "reads": 0,
+      "format": "Mass Market Paperback",
+      "publisher": "Signet",
+      "editionYear": 2007
+    },
+    "33600": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 251364,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Scribe",
+      "editionYear": 2004
+    },
+    "39988": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1164427,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Heinemann",
+      "editionYear": 1992
+    },
+    "52036": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 930657,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "Bantam Books",
+      "editionYear": 1981
+    },
+    "52828": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 19183,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Ecco",
+      "editionYear": 2001
+    },
+    "56301": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 10891,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Knopf Doubleday Publishing Group",
+      "editionYear": 1979
+    },
+    "57854": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 190626,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Vintage/Random House (NY)",
+      "editionYear": 1997
+    },
+    "57858": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 8572,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Ohara Publications, Inc.",
+      "editionYear": 1975
+    },
+    "61666": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 157579,
+      "reads": 0,
+      "format": "Mass Market Paperback",
+      "publisher": "Pocket",
+      "editionYear": 1997
+    },
+    "64710": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4444,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Harper & Row",
+      "editionYear": 1975
+    },
+    "70197": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4380,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Simon & Schuster",
+      "editionYear": 1999
+    },
+    "73945": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 72820,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Bolchazy-Carducci Publishers",
+      "editionYear": 1997
+    },
+    "74456": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1902,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Harper & Row",
+      "editionYear": 1987
+    },
+    "81959": {
+      "review": "This is as the author says, \"a suggestive book\" rather than \"explanatory\". It was short and to the point. The language was poetic and beautiful. I will read it many times over in my life from now on.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 100358,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "TarcherPerigee",
+      "editionYear": 2006
+    },
+    "87263": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 23100,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Luso-Brazilian Books",
+      "editionYear": 2006
+    },
+    "90078": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 17553,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Read Books",
+      "editionYear": 2007
+    },
+    "90556": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 18336,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Authors Pub Corp",
+      "editionYear": 2005
+    },
+    "97401": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4582,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Metropolitan Books",
+      "editionYear": 2003
+    },
+    "97413": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 687,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "W.W. Norton & Company",
+      "editionYear": 1968
+    },
+    "102868": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 518177,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Digireads.com",
+      "editionYear": 2005
+    },
+    "104837": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 45996,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "Washington Square Press",
+      "editionYear": 2005
+    },
+    "136116": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 145224,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Quiet Vision Pub",
+      "editionYear": 2005
+    },
+    "136251": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4284251,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Arthur A. Levine Books",
+      "editionYear": 2007
+    },
+    "143877": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 13192,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "HarperOne",
+      "editionYear": 1975
+    },
+    "143880": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1951,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "HarperOne",
+      "editionYear": 1995
+    },
+    "153875": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 15197,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Miramax",
+      "editionYear": 1994
+    },
+    "154060": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 8122,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Fisicalbook",
+      "editionYear": 1992
+    },
+    "158446": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 18419,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Echo Library",
+      "editionYear": 2006
+    },
+    "161744": {
+      "review": "Landmark text of its time and even today a thoroughly insightful and entertaining read. Thomas Paine's command over language, logic and critical reasoning along with his references to religion and deep knowledge about current world affairs made this text a very concrete reason to yearn for independence. And so did thus the people of America. \nWonderful read. Everything here is still relevant for modern day governments.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 41630,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Penguin",
+      "editionYear": 2005
+    },
+    "166997": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 326973,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "New York Review Books",
+      "editionYear": 2006
+    },
+    "168492": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1299,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Cornell University Press",
+      "editionYear": 2001
+    },
+    "170548": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 98372,
+      "reads": 1,
+      "format": "Mass Market Paperback",
+      "publisher": "Bantam",
+      "editionYear": 1997
+    },
+    "173961": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 7271,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Anchor",
+      "editionYear": 2000
+    },
+    "192221": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 5377,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Princeton University Press",
+      "editionYear": 2015
+    },
+    "279476": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 749,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Oxford University Press",
+      "editionYear": 1999
+    },
+    "279614": {
+      "review": "Short story with a couple of twists! And the ending was brilliant.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 18237,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Wildside Press",
+      "editionYear": 2005
+    },
+    "297673": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 285028,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Riverhead Books",
+      "editionYear": 2007
+    },
+    "356824": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 18441,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Ecco",
+      "editionYear": 2007
+    },
+    "387749": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 38904,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Norilana Books",
+      "editionYear": 2007
+    },
+    "507157": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2332567,
+      "reads": 0,
+      "format": "Mass Market Paperback",
+      "publisher": "Bantam Classics",
+      "editionYear": 2003
+    },
+    "517518": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4218,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Ten Speed Press",
+      "editionYear": 2006
+    },
+    "536955": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2262,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Simon & Schuster",
+      "editionYear": 2004
+    },
+    "538605": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 11258,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Harper Collins",
+      "editionYear": 1999
+    },
+    "547162": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 995,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Bridgeworks",
+      "editionYear": 2002
+    },
+    "575602": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 883,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Shambhala",
+      "editionYear": 2001
+    },
+    "616118": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 659,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Wilder Publications",
+      "editionYear": 2008
+    },
+    "759945": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 102128,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Touchstone",
+      "editionYear": 1987
+    },
+    "780475": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 111,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Harvard University Press",
+      "editionYear": 1939
+    },
+    "827031": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2453,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Vedanta Press - Advaita Ashrama",
+      "editionYear": 1999
+    },
+    "848514": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4258,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "The North River Press",
+      "editionYear": 2002
+    },
+    "938105": {
+      "review": "This must be one of my fastest reads ever, given the fact that I read it on my cell phone, and the only time I got was while travelling, before bedtime, and a few sneak peeks during work hours.\nThis was a fantastic book! I had never heard of Rafael Sabatini before this. My last read was \"The Count of Monte Cristo\", so I got \"Scaramouche\" as a recommended book on Aldiko. Like Monte Cristo, the setting of this story is also in Post-Renaissance France. Monte Cristo was set up during the time of Napoleon, and Scaramouche, during the French Revolution. Besides the Monsieurs and the Mademoiselles, the typical French high society that was so beautifully portrayed in both the books, it would be unfair to compare them any further.\n\nScaramouche is a tale of vengeance, rather the tale of an avenger. He is smart, he is sly, he is intriguing, and he is a genius. He is a hero, of course, yet, more eccentric and more stoic than any villain. Sometimes you will like him and some times you will hate him, but you will enjoy the journey that he takes on account of a single life shattering event that takes place in his youth. There is romance, and there is action, and more than anything thing, there is eloquence in the words of Rafael Sabatini. Every dialogue, even the narrative is imperious in its nature, giving you the correct impression that the author is nothing less than brilliant.\n\nA must read!",
+      "likes": 1,
+      "comments": 0,
+      "ratings": 9798,
+      "reads": 2,
+      "format": "Mass Market Paperback",
+      "publisher": "Signet",
+      "editionYear": 2001
+    },
+    "957355": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 3805,
+      "reads": 1,
+      "format": "Audiobook",
+      "publisher": "Simon  Schuster Audio/Nightingale-Conant",
+      "editionYear": 2003
+    },
+    "1018396": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 144064,
+      "reads": 0,
+      "format": "Mass Market Paperback",
+      "publisher": "Bantam Classics",
+      "editionYear": 2007
+    },
+    "1328855": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 465,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Plume",
+      "editionYear": 1999
+    },
+    "1503869": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 650,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "BiblioBazaar",
+      "editionYear": 2007
+    },
+    "1772910": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 493380,
+      "reads": 0,
+      "format": "Paperback",
+      "editionYear": 1848
+    },
+    "2072977": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 920,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Alfred A. Knopf",
+      "editionYear": 2008
+    },
+    "2398761": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 401,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Harvard Business Review Press",
+      "editionYear": 2008
+    },
+    "2548866": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 24472,
+      "reads": 0,
+      "format": "ebook",
+      "publisher": "G. Norman Lippert",
+      "editionYear": 2007
+    },
+    "4689508": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 586,
+      "reads": 1,
+      "editionYear": 2008
+    },
+    "4747044": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1635,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Wiley",
+      "editionYear": 2008
+    },
+    "5476538": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 896,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "HarperOne",
+      "editionYear": 2009
+    },
+    "6333213": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 24168,
+      "reads": 1,
+      "format": "ebook",
+      "editionYear": 2008
+    },
+    "6593803": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 43671,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "7252138": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 74,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Axios Press",
+      "editionYear": 2010
+    },
+    "7305111": {
+      "review": "The Progressions for the Big Six exercises are very pragmatic and do-able for most especially. I've been experimenting with workouts for strength for the past 4-5 years and this seems to be the best approach I have found so far.The stories and the style of writing is quite sensational and it's a fun read (if you read it quickly enough). \n\nOne major point that has been underplayed a bit is the fact that you need to cut down on your flab to actually progress with these exercises. They're all body weight exercises, so, if you're overweight, then it won't help you too much. Your best bet would be to combine the CC workouts with some other daily cardio routine.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 3604,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Dragon Door Publications",
+      "editionYear": 2012
+    },
+    "7834924": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 7,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Kessinger Publishing",
+      "editionYear": 2007
+    },
+    "8049273": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 104802,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "W. W. Norton & Company",
+      "editionYear": 2010
+    },
+    "8131775": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 143014,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Public Domain Books",
+      "editionYear": 2006
+    },
+    "8167094": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 21298,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Knopf",
+      "editionYear": 2011
+    },
+    "8209822": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 627,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "9216051": {
+      "review": "This is by far the most different book I’ve ever read. In this case, I listened to it as an audiobook. And I did it in around 5 days only, not because this was like Harry Potter that enchanted my inner child. To the contrary, listening to this book was so uncomfortable that I just wanted to get through it as quickly as possible.\n\nWhy I chose to read this book\n\nBit of a backstory about why I chose to read this book. I’m in a phase of my life where I’m deliberately trying to put myself through different and uncomfortable situations so I can shake up the years of conformity, prejudices, biases and learned assumptions. I went to my Goodreads “want to read” shelf where I sadly have 190 books waiting to be read, compared to just 61 that I have actually read. Most of my list is a ton of self-help garbage that I need to purge, and then a lot of classical literature, philosophy or fantasy / science fiction. What I realized was that most of these books have no “balls” so to say, in terms of really shaking up my worldview and bringing me closer to reality instead of away from it (which the self-help and outdated classics do wonderfully). I am a big fan of Russian classic literature and probably the only time when a book has really “hit me deep” is when it came from the pen of Dostoevsky or Tolstoy or Bulgakov. So I went in search of what else do the Russian authors have in there similar to that, and that’s when I stumbled upon Lolita. I remember I had heard about this book in the past, that it was about the abhorrent subject of pedophilia and it had been banned in many countries when it came out in the 1950s. That’s when I made the choice.\n\nThe Plot\n\nJust going to copy and paste from Wikipedia to save some time.\nThe protagonist and narrator is a French literature professor who moves to New England and writes under the pseudonym Humbert Humbert. He details his obsession with and victimization of a 12-year-old girl, Dolores Haze, whom he describes as a “nymphet”. Humbert becomes sexually obsessed with Dolores after becoming her stepfather, and romanticizes his obsession. Privately, he calls her “Lolita”, the Spanish diminutive for Dolores.\n\nMy takeaways\n\nI’m going to reiterate that it’s an uncomfortable and disturbing read. Nabokov’s prose is incredible and probably the best I’ve ever read. But I think that’s one of the core takeaways as well that the prose can be beautiful while it describes an appalling reality. Also makes me think of how you can never ever assume what’s beneath the mask people put on in their daily lives. You just can’t tell who’s the predator, who’s the prey and who is suffering.\n\nHumbert is the narrator of the book. We’re inside the monster’s mind. He describes what he does, why he does it and the meaning he assigns to facts. This is the unique thing about the book, and the tension the reader has to battle throughout. So often, as I’m listening to this while driving or while walking, I’m just exclaiming “oh my god” or “god damn” from the sheer shock of how Humbert tells you a fact about what he does to Dolores and then turns that into a romanticized story from a greek epic.\n\nSo here are my main takeaways from this wild novel:\n\n— Language can distort reality inside and outside — Humbert is incredibly eloquent and poetic. He continuously tries to make what he did sound romantic and aesthetically pleasing. But it’s clear that he was lying, to the reader and maybe to himself as well. Also makes me think of when I look out into the world today to find that those billionaires and politicians who have all the power come from the same mold. Beautiful language doesn’t necessarily lead to beautiful actions. I stand by that.\n\n— Self-awareness doesn’t necessarily lead to accountability — Humbert is remarkably self-aware and knows all about the crimes he commits, especially since he has a single-minded focus in being able to plan it all over long periods of time. He knows that he is robbing Dolores of a childhood, that he has “broken something in her”, but he does nothing to change any of it and stays centered around his desires and his own suffering.\n\n— Love can’t exist unless the other person is allowed to exist independently as well — it’s the classic folly of obsession veiled as love or romance. That’s what Humbert thinks and tries to convince the readers of, that he “loves” Dolores, yet his definition is only centered around his desires and wants, while at the same time he does everything in his power to control, trap and suppress Dolores from having her own identity even after taking advantage of her the whole time.\n\nFinally, I have to say that Dolores’ story is truly tragic and you have to dig deep beneath Humbert’s poetry to find it. She doesn’t have much dialog in the book, but Humbert occasionally drops facts about her crying, feeling trapped, wanting a normal childhood, wanting to escape etc. And even in the end, she couldn’t find her freedom. It’s sad as anything could ever be, but Humbert doesn’t even let you feel that sadness. For most of the listen, I just wanted to punch the guy. It’s true.\n\nWould I recommend reading this book?\n\nThis is not for everyone. For the longest time, I thought it wasn’t for me either, because I had this ego that I was either above or too far away from all these types of topics that have to deal with the deepest and darkest realities of the human experience, and especially for women. On the surface, I’m well aware of the horrors that young girls have to face growing up, especially in developing countries or backwards societies. It’s also one of the reasons why I sponsor 3 girls through Children.org (something I highly recommend). But I never had the courage to truly peek beneath the surface and see the horrors and the monsters. Fortunately, I’ve had people come into my life recently that have inspired me to stop staying at the surface altogether.\n\nSo, yes I would recommend reading this book if you are in an open state of mind. This novel was ahead of its time. Unfortunately, pedophilia is still a massive problem, probably larger than ever, affecting children across the world, lots of predators out there, from the poor to the powerful, who probably like Humbert romanticize their crimes while they strip away the innocence of children. Fuck them!\n\nThis is a 5/5 book but just can’t give it 5 stars because of how I felt after finishing it.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 990317,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Vintage",
+      "editionYear": 2010
+    },
+    "9969571": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1359236,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Crown Publishers",
+      "editionYear": 2011
+    },
+    "9976857": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 872251,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Public Domain Books",
+      "editionYear": 2010
+    },
+    "9986453": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 22912,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Nabu Press",
+      "editionYear": 2010
+    },
+    "10419011": {
+      "likes": 1,
+      "comments": 0,
+      "ratings": 89652,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Minotaur Books",
+      "editionYear": 2011
+    },
+    "10630031": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2240,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "11051519": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 577,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "11150549": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 3279,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "HOW Books",
+      "editionYear": 2009
+    },
+    "11277531": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2178,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "11415156": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 9765,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "The New Press",
+      "editionYear": 2002
+    },
+    "11419666": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 182270,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2011
+    },
+    "11486961": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 23595,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "11714276": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2754,
+      "reads": 0,
+      "format": "Kindle Edition"
+    },
+    "11803016": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1210176,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Ebury Digital",
+      "editionYear": 2010
+    },
+    "12995406": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 57062,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Latus ePublishing",
+      "editionYear": 2011
+    },
+    "13139782": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 7915,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Poet Poppy Press",
+      "editionYear": 2011
+    },
+    "13152949": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 28216,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Crown Archetype",
+      "editionYear": 2012
+    },
+    "13588356": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 251904,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Avery",
+      "editionYear": 2012
+    },
+    "15705584": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 3900,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Virgin",
+      "editionYear": 2012
+    },
+    "15746753": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 10651,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "The Aasgaard Company",
+      "editionYear": 2013
+    },
+    "16250246": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 161,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "South-Western Pub",
+      "editionYear": 2013
+    },
+    "17182396": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 183,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Grand Central Publishing",
+      "editionYear": 2015
+    },
+    "17331360": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 12652,
+      "reads": 0,
+      "format": "ebook",
+      "publisher": "HarperOne",
+      "editionYear": 2013
+    },
+    "17397466": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2371,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "SPRINGER",
+      "editionYear": 2013
+    },
+    "17410835": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 100717,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2006
+    },
+    "17448060": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 97922,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Houghton Mifflin Harcourt",
+      "editionYear": 2012
+    },
+    "17707825": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 11785,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Harvard Business Review Press",
+      "editionYear": 2013
+    },
+    "17897705": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 281,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Cook's Illustrated",
+      "editionYear": 2013
+    },
+    "17986418": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 15612,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "W. W. Norton & Company",
+      "editionYear": 2014
+    },
+    "18045473": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 29466,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2013
+    },
+    "18176747": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 118431,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Harper Business",
+      "editionYear": 2014
+    },
+    "18190743": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1603260,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Classix Press",
+      "editionYear": 2009
+    },
+    "18211374": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 23595,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Public Domain",
+      "editionYear": 2012
+    },
+    "18245960": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 551577,
+      "reads": 0,
+      "format": "ebook",
+      "publisher": "Tor Books",
+      "editionYear": 2014
+    },
+    "18396376": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 24959,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Westland",
+      "editionYear": 2012
+    },
+    "18619526": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 85561,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Digital Services",
+      "editionYear": 2012
+    },
+    "18623304": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 94964,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2012
+    },
+    "18626853": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2446599,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Public Domain Books",
+      "editionYear": 2010
+    },
+    "18627971": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 303162,
+      "reads": 0,
+      "format": "ebook",
+      "publisher": "Top Five Books",
+      "editionYear": 2013
+    },
+    "18693655": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 22711,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "The Penguin Group",
+      "editionYear": 2014
+    },
+    "18858205": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 534,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "AMACOM",
+      "editionYear": 2011
+    },
+    "18872660": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 33,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Wayzgoose Press",
+      "editionYear": 2013
+    },
+    "18875853": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 33658,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Random House",
+      "editionYear": 2010
+    },
+    "18878804": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 546,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Simon & Schuster",
+      "editionYear": 2013
+    },
+    "18881439": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 54712,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2012
+    },
+    "18885331": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1194,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Hill and Wang",
+      "editionYear": 2010
+    },
+    "18894032": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 86,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2012
+    },
+    "18896462": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 7313,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Acheron Press",
+      "editionYear": 2012
+    },
+    "18917677": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4329,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Picador",
+      "editionYear": 2012
+    },
+    "18951800": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 451,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "McGraw Hill",
+      "editionYear": 2013
+    },
+    "19011557": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 21731,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Penguin",
+      "editionYear": 2012
+    },
+    "19078760": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 111,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "editionYear": 2012
+    },
+    "19219050": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 625,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Portfolio",
+      "editionYear": 2013
+    },
+    "19222676": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1299,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2012
+    },
+    "19256975": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 21041,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Little, Brown",
+      "editionYear": 2015
+    },
+    "19305150": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1836,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "New Riders",
+      "editionYear": 2013
+    },
+    "19320349": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 400421,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Start Publishing LLC",
+      "editionYear": 2013
+    },
+    "19398490": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2096178,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Scribner",
+      "editionYear": 2014
+    },
+    "19430560": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 705,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Harlequin Non-Fiction",
+      "editionYear": 2012
+    },
+    "19496644": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 14625,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "AP Publishing House",
+      "editionYear": 2012
+    },
+    "19680728": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 17,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "McGraw Hill",
+      "editionYear": 2007
+    },
+    "20457417": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1141,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2011
+    },
+    "20484692": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 12015,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2014
+    },
+    "20622531": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 19151,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Bloomsbury India",
+      "editionYear": 2014
+    },
+    "20932609": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 242,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Semper Virilis Publishing",
+      "editionYear": 2013
+    },
+    "22466808": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 393191,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2014
+    },
+    "22535404": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "editionYear": 2014
+    },
+    "22823462": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 402160,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Ten Speed Press",
+      "editionYear": 2014
+    },
+    "23317538": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 90815,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Random House",
+      "editionYear": 2015
+    },
+    "23500254": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 31492,
+      "reads": 1,
+      "format": "Audible Audio",
+      "publisher": "Sounds True",
+      "editionYear": 2013
+    },
+    "23565833": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 240,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Advaita Ashram",
+      "editionYear": 2003
+    },
+    "23621842": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1155,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "ToDo Institute Books",
+      "editionYear": 2014
+    },
+    "23690483": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 508,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2014
+    },
+    "24365527": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 150934,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "William Morrow",
+      "editionYear": 2015
+    },
+    "25123858": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1054282,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Xist Classics",
+      "editionYear": 2015
+    },
+    "25324990": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 7858,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Harmony",
+      "editionYear": 2015
+    },
+    "25365325": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 24979,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2015
+    },
+    "25523721": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 221947,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "GENERAL PRESS",
+      "editionYear": 2018
+    },
+    "26245270": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 94964,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Voyageur Press",
+      "editionYear": 2017
+    },
+    "27068734": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 19219,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Penguin Press",
+      "editionYear": 2016
+    },
+    "27318490": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 8296,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Rupa Publications India",
+      "editionYear": 2015
+    },
+    "28686961": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 21989,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Spiegel & Grau",
+      "editionYear": 2016
+    },
+    "28802599": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 50770,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2016
+    },
+    "29069989": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1181856,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "Arthur A. Levine Books",
+      "editionYear": 2016
+    },
+    "29780253": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 864887,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Doubleday Canada",
+      "editionYear": 2016
+    },
+    "29965800": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1510504,
+      "reads": 1,
+      "format": "ebook",
+      "publisher": "HarperOne",
+      "editionYear": 2016
+    },
+    "30290554": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 4297,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2016
+    },
+    "30809689": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 350820,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "W. W. Norton & Company",
+      "editionYear": 2017
+    },
+    "32703696": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 10267,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2017
+    },
+    "33395538": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 220116,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "W. W. Norton & Company",
+      "editionYear": 2017
+    },
+    "33586211": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 15563,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "William Morrow",
+      "editionYear": 2016
+    },
+    "34066798": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 722926,
+      "reads": 0,
+      "format": "Paperback",
+      "publisher": "Penguin Books",
+      "editionYear": 2019
+    },
+    "34097767": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 90960,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Penguin Life",
+      "editionYear": 2017
+    },
+    "34945597": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 12102,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2017
+    },
+    "34946912": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 39829,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Ancient Renewal",
+      "editionYear": 2017
+    },
+    "35209167": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 85765,
+      "reads": 1,
+      "format": "Hardcover",
+      "publisher": "HarperOne",
+      "editionYear": 2017
+    },
+    "35404398": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 64940,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2018
+    },
+    "35522842": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 190953,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "AmazonClassics",
+      "editionYear": 2017
+    },
+    "35836148": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 21175,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Amazon Crossing",
+      "editionYear": 2017
+    },
+    "35855239": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 9,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2017
+    },
+    "36330113": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 50683,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "LRP",
+      "editionYear": 2017
+    },
+    "37559166": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 40264,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Portfolio",
+      "editionYear": 2018
+    },
+    "38228046": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 647,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2018
+    },
+    "39680002": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 56258,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Hachette Books",
+      "editionYear": 2009
+    },
+    "40109367": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 134648,
+      "reads": 0,
+      "format": "ebook",
+      "publisher": "Ebury Digital",
+      "editionYear": 2018
+    },
+    "41016873": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 16489,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Bantam",
+      "editionYear": 2013
+    },
+    "42114208": {
+      "review": "Beautiful, spiritual, fantastical book about a boy’s journey into dreams, getting lost and then finding the way back. I had seen the 80s movie several times and I still love their theme song to this day. I never knew that the movie covered only about 30-40% of the book, and of course movies never have the depth and character development that comes with reading a book. So once again, the truth stands - the book is better than the movie. \n\nIt was an easy read, very Tolkein-esque I would say in terms of world building, but not as expansive of course. The overall story was very spiritual in my opinion, leading the reader through that symbolic journey of self-discovery that only comes about through experiences of joy and suffering. \n\nI would read this again someday.",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 229850,
+      "reads": 2,
+      "format": "Kindle Edition",
+      "publisher": "Puffin",
+      "editionYear": 1993
+    },
+    "42635636": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 543,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Quarry Books",
+      "editionYear": 2017
+    },
+    "42776244": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 23248,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Portfolio",
+      "editionYear": 2019
+    },
+    "43305818": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 19715,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Houghton Mifflin",
+      "editionYear": 2019
+    },
+    "43969296": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 461823,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "The Overlook Press",
+      "editionYear": 2011
+    },
+    "45443017": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 275,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Harvard Business Review Press",
+      "editionYear": 2019
+    },
+    "45839193": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1376,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Park Avenue Press",
+      "editionYear": 2019
+    },
+    "49241665": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 563,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Ideapress Publishing",
+      "editionYear": 2019
+    },
+    "49969341": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 489,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "e-artnow",
+      "editionYear": 2019
+    },
+    "50097326": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 16073,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "AmazonClassics",
+      "editionYear": 2020
+    },
+    "50926257": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 708,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Cambridge University Press",
+      "editionYear": 2020
+    },
+    "51876297": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 484680,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Berkley",
+      "editionYear": 2019
+    },
+    "52578297": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2752079,
+      "reads": 0,
+      "format": "Hardcover",
+      "publisher": "Viking",
+      "editionYear": 2020
+    },
+    "53442382": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 5808,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Academy of Excellence - New York - Rome - Tokyo",
+      "editionYear": 2020
+    },
+    "53934413": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 140124,
+      "reads": 1,
+      "format": "Paperback",
+      "publisher": "Thought Catalog Books",
+      "editionYear": 2020
+    },
+    "54669924": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 2033,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Montecristo Publishing LLC",
+      "editionYear": 2020
+    },
+    "54906250": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 1978130,
+      "reads": 1,
+      "format": "ebook",
+      "publisher": "Ballantine Books",
+      "editionYear": 2021
+    },
+    "55544581": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 118806,
+      "reads": 2,
+      "format": "Kindle Edition",
+      "publisher": "Simon & Schuster"
+    },
+    "55742688": {
+      "review": "One of the more sensible self-help books I’ve read in a while. He talks a lot about our mortality and sheer lack of control over outcomes, thinking about what’s really important in life, and then letting go of the rest as the basic principles of time management. Lots of interesting examples and stories throughout the book. \n\nWorth reading!",
+      "likes": 0,
+      "comments": 0,
+      "ratings": 145898,
+      "reads": 2,
+      "format": "Kindle Edition",
+      "publisher": "Farrar, Straus and Giroux",
+      "editionYear": 2021
+    },
+    "55959725": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 321,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "FreedomWeavers Studio Press",
+      "editionYear": 2020
+    },
+    "60726415": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 75130,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "editionYear": 2022
+    },
+    "62848151": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 64658,
+      "reads": 2,
+      "format": "Kindle Edition",
+      "publisher": "GVI Publishers",
+      "editionYear": 2022
+    },
+    "74982776": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 272185,
+      "reads": 2,
+      "format": "Kindle Edition",
+      "editionYear": 2022
+    },
+    "75277781": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 266,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2022
+    },
+    "112974860": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 47659,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "publisher": "Random House",
+      "editionYear": 2023
+    },
+    "114564955": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 233393,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Hazelden",
+      "editionYear": 2010
+    },
+    "223339744": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 354793,
+      "reads": 1,
+      "format": "Kindle Edition",
+      "publisher": "Houghton Mifflin Harcourt",
+      "editionYear": 2012
+    },
+    "232294916": {
+      "likes": 0,
+      "comments": 0,
+      "ratings": 241,
+      "reads": 0,
+      "format": "Kindle Edition",
+      "editionYear": 2025
+    }
+  }
+}

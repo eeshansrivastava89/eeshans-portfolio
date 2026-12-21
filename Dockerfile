@@ -8,11 +8,13 @@ WORKDIR /app
 # Public build arguments inlined by Astro at build time.
 # These are public client-side values (they ship in the HTML),
 # so build-arg is appropriate. If absent, analytics is silently omitted.
+ARG PUBLIC_ENABLE_ANALYTICS=false
 ARG PUBLIC_POSTHOG_KEY
 ARG PUBLIC_POSTHOG_HOST
 ARG PUBLIC_POSTHOG_UI_HOST
 ARG PUBLIC_ANALYTICS_ALLOWED_HOSTS
 
+ENV PUBLIC_ENABLE_ANALYTICS=$PUBLIC_ENABLE_ANALYTICS
 ENV PUBLIC_POSTHOG_KEY=$PUBLIC_POSTHOG_KEY
 ENV PUBLIC_POSTHOG_HOST=$PUBLIC_POSTHOG_HOST
 ENV PUBLIC_POSTHOG_UI_HOST=$PUBLIC_POSTHOG_UI_HOST
@@ -31,9 +33,8 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 
 # Build. GITHUB_TOKEN is a real secret — passed via Docker build secret.
-RUN --mount=type=secret,id=GITHUB_TOKEN \
-    GITHUB_TOKEN="$(cat /run/secrets/GITHUB_TOKEN 2>/dev/null || true)" \
-    pnpm run build
+RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN,required=true \
+    : "${GITHUB_TOKEN:?Missing or empty GITHUB_TOKEN}" && pnpm run build
 
 # Runtime stage — serve static files with Nginx
 FROM nginx:alpine
@@ -66,6 +67,7 @@ RUN echo 'server { \
     } \
     \
     location ~ ^/posts(/.*)?$ { \
+        absolute_redirect off; \
         return 301 /writing/; \
     } \
 }' > /etc/nginx/conf.d/default.conf

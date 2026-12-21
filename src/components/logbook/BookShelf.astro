@@ -1,0 +1,67 @@
+---
+import { read, genreOptions } from "@/data/reading";
+import { visualSeed } from "@/lib/seed";
+import FilterBar from "./FilterBar.astro";
+import Choices from "./Choices.astro";
+
+interface Props { heading: string }
+const options = genreOptions(read);
+---
+<section class="section" id="the-shelf" data-filters>
+	<div class="section-head">
+		<h2>{Astro.props.heading}</h2>
+		<span class="note" aria-live="polite"></span>
+		<div class="sort-group">
+			<span class="sort-label">Sort</span>
+			<Choices name="sort" label="Sort books" sort options={["Year","Genre","Rating"].map(label => ({ value: label.toLowerCase(), label }))}/>
+		</div>
+	</div>
+	<FilterBar name="genre" label="Filter read books by genre" {options}/>
+	<div class="case">
+		<div class="shelf" data-list>
+			{read.map(book => {
+				const seed = visualSeed(book.title);
+				const width = Math.max(18, Math.min(48, (book.pages && book.pages > 20 ? book.pages : 260) / 13));
+				return <div class="slot" data-year={book.year ?? "Undated"} data-rating={book.rating ? book.rating + "★" : "Unrated"}
+					data-genre={book.category?.label ?? "Unclassified"}>
+					<button class:list={["spine", { five: book.rating === 5 }]} type="button" data-detail={book.key}
+						aria-haspopup="dialog" data-genre={book.genre} data-pages={book.pages} title={book.short} aria-label={book.title}
+						style={{width:width+"px",height:150+seed%52+"px",backgroundColor:`oklch(${37+seed%12}% ${.09+(seed%5)/100} ${book.category?.hue ?? 0})`}}>
+						<span class="spine-text">{book.short}</span>
+					</button>
+				</div>;
+			})}
+		</div>
+	</div>
+</section>
+<script>
+	import { shelfTotals } from "@/lib/shelf";
+	const shelf = document.querySelector<HTMLElement>(".shelf")!;
+	const slots = [...shelf.querySelectorAll<HTMLElement>(".slot")];
+	const scope = shelf.closest("section")!;
+	const spines = [...shelf.querySelectorAll<HTMLButtonElement>(".spine")];
+	let order = "";
+	function arrange(sort: string) {
+		const groups = Map.groupBy(slots, slot => slot.dataset[sort]!);
+		const rows = [...groups].sort(([a, left], [b, right]) => sort === "genre"
+			? right.length - left.length : (parseInt(b) || 0) - (parseInt(a) || 0));
+		shelf.replaceChildren(...rows.flatMap(([label, books]) => {
+			const divider = document.createElement("div");
+			divider.className = "slot";
+			const end = divider.appendChild(document.createElement("div"));
+			end.className = "bookend";
+			end.appendChild(document.createElement("b")).textContent = label;
+			return [divider, ...books];
+		}));
+		order = sort;
+	}
+	scope.addEventListener("filterchange", event => {
+		const { genre, sort } = (event as CustomEvent).detail;
+		if (sort !== order) arrange(sort);
+		const matches = (el: HTMLElement) => !genre || el.dataset.genre === genre;
+		for (const spine of spines) spine.disabled = !matches(spine);
+		const visible = spines.filter(matches);
+		const { books, pages, missingPages } = shelfTotals(visible.map(b => ({ pages: Number(b.dataset.pages) || null })));
+		scope.querySelector(".note")!.textContent = `${books} ${books === 1 ? "book" : "books"}, ${pages.toLocaleString("en-US")} ${missingPages ? "known " : ""}pages`;
+	});
+</script>

@@ -1,0 +1,703 @@
+{
+  "genres": [
+    {
+      "key": "L",
+      "label": "Literary fiction",
+      "hue": 25
+    },
+    {
+      "key": "F",
+      "label": "Fantasy & sci-fi",
+      "hue": 275
+    },
+    {
+      "key": "M",
+      "label": "Mystery & crime",
+      "hue": 355
+    },
+    {
+      "key": "P",
+      "label": "Plays & poetry",
+      "hue": 315
+    },
+    {
+      "key": "Ph",
+      "label": "Philosophy & spirit",
+      "hue": 70
+    },
+    {
+      "key": "S",
+      "label": "Self-help",
+      "hue": 150
+    },
+    {
+      "key": "W",
+      "label": "Work & science",
+      "hue": 235
+    },
+    {
+      "key": "H",
+      "label": "Hands & body",
+      "hue": 115
+    },
+    {
+      "key": "Hi",
+      "label": "History & memoir",
+      "hue": 185
+    }
+  ],
+  "overrides": [
+    {
+      "bookId": "42114208",
+      "genre": "F"
+    },
+    {
+      "bookId": "9216051",
+      "genre": "L"
+    },
+    {
+      "bookId": "10419011",
+      "genre": "M"
+    },
+    {
+      "bookId": "23621842",
+      "genre": "S"
+    },
+    {
+      "bookId": "53442382",
+      "genre": "S"
+    },
+    {
+      "bookId": "34946912",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "19680728",
+      "genre": "H"
+    },
+    {
+      "bookId": "49241665",
+      "genre": "W"
+    },
+    {
+      "bookId": "170548",
+      "genre": "S"
+    },
+    {
+      "bookId": "55544581",
+      "genre": "S"
+    },
+    {
+      "bookId": "34097767",
+      "genre": "S"
+    },
+    {
+      "bookId": "29965800",
+      "genre": "S"
+    },
+    {
+      "bookId": "4866",
+      "genre": "S"
+    },
+    {
+      "bookId": "42635636",
+      "genre": "H"
+    },
+    {
+      "bookId": "9969571",
+      "genre": "F"
+    },
+    {
+      "bookId": "6969",
+      "genre": "L"
+    },
+    {
+      "bookId": "4747044",
+      "genre": "S"
+    },
+    {
+      "bookId": "957355",
+      "genre": "S"
+    },
+    {
+      "bookId": "35209167",
+      "genre": "S"
+    },
+    {
+      "bookId": "23500254",
+      "genre": "S"
+    },
+    {
+      "bookId": "1328855",
+      "genre": "S"
+    },
+    {
+      "bookId": "23565833",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "759945",
+      "genre": "S"
+    },
+    {
+      "bookId": "54906250",
+      "genre": "F"
+    },
+    {
+      "bookId": "18176747",
+      "genre": "W"
+    },
+    {
+      "bookId": "6333213",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "45839193",
+      "genre": "S"
+    },
+    {
+      "bookId": "938105",
+      "genre": "L"
+    },
+    {
+      "bookId": "20622531",
+      "genre": "S"
+    },
+    {
+      "bookId": "27318490",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "29069989",
+      "genre": "F"
+    },
+    {
+      "bookId": "17182396",
+      "genre": "W"
+    },
+    {
+      "bookId": "104837",
+      "genre": "P"
+    },
+    {
+      "bookId": "18626853",
+      "genre": "L"
+    },
+    {
+      "bookId": "16250246",
+      "genre": "W"
+    },
+    {
+      "bookId": "2398761",
+      "genre": "W"
+    },
+    {
+      "bookId": "4855",
+      "genre": "S"
+    },
+    {
+      "bookId": "279614",
+      "genre": "L"
+    },
+    {
+      "bookId": "295",
+      "genre": "L"
+    },
+    {
+      "bookId": "161744",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "1",
+      "genre": "F"
+    },
+    {
+      "bookId": "33",
+      "genre": "F"
+    },
+    {
+      "bookId": "81959",
+      "genre": "S"
+    },
+    {
+      "bookId": "7305111",
+      "genre": "H"
+    },
+    {
+      "bookId": "13006",
+      "genre": "P"
+    },
+    {
+      "bookId": "1622",
+      "genre": "P"
+    },
+    {
+      "bookId": "7126",
+      "genre": "L"
+    },
+    {
+      "bookId": "154060",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "57854",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "15881",
+      "genre": "F"
+    },
+    {
+      "bookId": "136251",
+      "genre": "F"
+    },
+    {
+      "bookId": "5470",
+      "genre": "L"
+    },
+    {
+      "bookId": "5907",
+      "genre": "F"
+    },
+    {
+      "bookId": "7613",
+      "genre": "L"
+    },
+    {
+      "bookId": "865",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "102868",
+      "genre": "M"
+    },
+    {
+      "bookId": "8921",
+      "genre": "M"
+    },
+    {
+      "bookId": "16387",
+      "genre": "L"
+    },
+    {
+      "bookId": "387749",
+      "genre": "L"
+    },
+    {
+      "bookId": "28703",
+      "genre": "L"
+    },
+    {
+      "bookId": "52036",
+      "genre": "L"
+    },
+    {
+      "bookId": "19380",
+      "genre": "L"
+    },
+    {
+      "bookId": "18135",
+      "genre": "P"
+    },
+    {
+      "bookId": "18796",
+      "genre": "L"
+    },
+    {
+      "bookId": "12749",
+      "genre": "L"
+    },
+    {
+      "bookId": "166997",
+      "genre": "L"
+    },
+    {
+      "bookId": "28921",
+      "genre": "L"
+    },
+    {
+      "bookId": "34066798",
+      "genre": "L"
+    },
+    {
+      "bookId": "112974860",
+      "genre": "S"
+    },
+    {
+      "bookId": "223339744",
+      "genre": "F"
+    },
+    {
+      "bookId": "12995406",
+      "genre": "P"
+    },
+    {
+      "bookId": "9516",
+      "genre": "Hi"
+    },
+    {
+      "bookId": "19256975",
+      "genre": "M"
+    },
+    {
+      "bookId": "3636",
+      "genre": "F"
+    },
+    {
+      "bookId": "13139782",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "19078760",
+      "genre": "Hi"
+    },
+    {
+      "bookId": "114564955",
+      "genre": "S"
+    },
+    {
+      "bookId": "74982776",
+      "genre": "L"
+    },
+    {
+      "bookId": "42776244",
+      "genre": "W"
+    },
+    {
+      "bookId": "62848151",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "55742688",
+      "genre": "S"
+    },
+    {
+      "bookId": "18875853",
+      "genre": "H"
+    },
+    {
+      "bookId": "49969341",
+      "genre": "L"
+    },
+    {
+      "bookId": "18386",
+      "genre": "L"
+    },
+    {
+      "bookId": "1772910",
+      "genre": "L"
+    },
+    {
+      "bookId": "5695",
+      "genre": "L"
+    },
+    {
+      "bookId": "24365527",
+      "genre": "W"
+    },
+    {
+      "bookId": "43969296",
+      "genre": "L"
+    },
+    {
+      "bookId": "7144",
+      "genre": "L"
+    },
+    {
+      "bookId": "41016873",
+      "genre": "S"
+    },
+    {
+      "bookId": "39680002",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "60726415",
+      "genre": "S"
+    },
+    {
+      "bookId": "5476538",
+      "genre": "S"
+    },
+    {
+      "bookId": "232294916",
+      "genre": "S"
+    },
+    {
+      "bookId": "18881439",
+      "genre": "P"
+    },
+    {
+      "bookId": "143880",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "74456",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "13470",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "53934413",
+      "genre": "S"
+    },
+    {
+      "bookId": "51876297",
+      "genre": "M"
+    },
+    {
+      "bookId": "43305818",
+      "genre": "S"
+    },
+    {
+      "bookId": "12505",
+      "genre": "L"
+    },
+    {
+      "bookId": "4934",
+      "genre": "L"
+    },
+    {
+      "bookId": "17877",
+      "genre": "L"
+    },
+    {
+      "bookId": "17331360",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "52578297",
+      "genre": "F"
+    },
+    {
+      "bookId": "575602",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "56301",
+      "genre": "H"
+    },
+    {
+      "bookId": "25523721",
+      "genre": "M"
+    },
+    {
+      "bookId": "538605",
+      "genre": "M"
+    },
+    {
+      "bookId": "6656",
+      "genre": "P"
+    },
+    {
+      "bookId": "75277781",
+      "genre": "W"
+    },
+    {
+      "bookId": "36330113",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "27822",
+      "genre": "P"
+    },
+    {
+      "bookId": "55959725",
+      "genre": "H"
+    },
+    {
+      "bookId": "27297",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "17245",
+      "genre": "L"
+    },
+    {
+      "bookId": "10630031",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "25350",
+      "genre": "F"
+    },
+    {
+      "bookId": "827031",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "87263",
+      "genre": "L"
+    },
+    {
+      "bookId": "19496644",
+      "genre": "L"
+    },
+    {
+      "bookId": "18627971",
+      "genre": "L"
+    },
+    {
+      "bookId": "536955",
+      "genre": "Hi"
+    },
+    {
+      "bookId": "4689508",
+      "genre": "F"
+    },
+    {
+      "bookId": "34945597",
+      "genre": "L"
+    },
+    {
+      "bookId": "50926257",
+      "genre": "W"
+    },
+    {
+      "bookId": "4069",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "13588356",
+      "genre": "S"
+    },
+    {
+      "bookId": "17448060",
+      "genre": "F"
+    },
+    {
+      "bookId": "35404398",
+      "genre": "Hi"
+    },
+    {
+      "bookId": "18693655",
+      "genre": "W"
+    },
+    {
+      "bookId": "45443017",
+      "genre": "W"
+    },
+    {
+      "bookId": "17986418",
+      "genre": "W"
+    },
+    {
+      "bookId": "33395538",
+      "genre": "W"
+    },
+    {
+      "bookId": "50097326",
+      "genre": "P"
+    },
+    {
+      "bookId": "35522842",
+      "genre": "P"
+    },
+    {
+      "bookId": "73945",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "54669924",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "23317538",
+      "genre": "S"
+    },
+    {
+      "bookId": "40109367",
+      "genre": "W"
+    },
+    {
+      "bookId": "97413",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "9986453",
+      "genre": "P"
+    },
+    {
+      "bookId": "25365325",
+      "genre": "M"
+    },
+    {
+      "bookId": "11419666",
+      "genre": "P"
+    },
+    {
+      "bookId": "25123858",
+      "genre": "L"
+    },
+    {
+      "bookId": "33586211",
+      "genre": "L"
+    },
+    {
+      "bookId": "17744",
+      "genre": "W"
+    },
+    {
+      "bookId": "18190743",
+      "genre": "L"
+    },
+    {
+      "bookId": "19398490",
+      "genre": "L"
+    },
+    {
+      "bookId": "25324990",
+      "genre": "S"
+    },
+    {
+      "bookId": "19305150",
+      "genre": "W"
+    },
+    {
+      "bookId": "35836148",
+      "genre": "L"
+    },
+    {
+      "bookId": "28802599",
+      "genre": "L"
+    },
+    {
+      "bookId": "32703696",
+      "genre": "L"
+    },
+    {
+      "bookId": "28686961",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "18619526",
+      "genre": "L"
+    },
+    {
+      "bookId": "17397466",
+      "genre": "W"
+    },
+    {
+      "bookId": "168492",
+      "genre": "Hi"
+    },
+    {
+      "bookId": "35855239",
+      "genre": "P"
+    },
+    {
+      "bookId": "18245960",
+      "genre": "F"
+    },
+    {
+      "bookId": "23690483",
+      "genre": "Ph"
+    },
+    {
+      "bookId": "11803016",
+      "genre": "S"
+    }
+  ]
+}

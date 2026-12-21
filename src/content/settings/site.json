@@ -1,0 +1,126 @@
+{
+  "hero": {
+    "headline": "Hi, I'm Eeshan.",
+    "pitch": "Human, artist, technologist. I lead data science at Starbucks. In my free time, I experiment with the latest in AI & data science, while also making time for my passions in art, poetry and writing. Publishing since 2008. Hope you enjoy exploring my site.",
+    "about": "About me",
+    "substack": "Substack",
+    "wordpress": "WordPress",
+    "metaDescription": "Eeshan Srivastava's personal site. He leads data science at Starbucks, tests local AI tools, and writes about experimentation, local models, and personal blog & art."
+  },
+  "selectedHeading": "Selected projects",
+  "selectedProjects": [
+    "absim",
+    "howiprompt",
+    "localai"
+  ],
+  "recentHeading": "Recently read",
+  "writing": {
+    "intro": "I write about local AI and data science on Substack. My personal blog goes back to 2008, with essays, poetry, book reviews, and art.",
+    "substack": "Subscribe on Substack",
+    "wordpress": "Follow on WordPress",
+    "keepReading": "Keep reading"
+  },
+  "channels": {
+    "writing": "Technical",
+    "blog": "Personal"
+  },
+  "projects": {
+    "intro": "I build tools for working with local AI, exploring data, and turning experiments into games.",
+    "github": "Follow on GitHub"
+  },
+  "projectHeadings": {
+    "built": "What I’ve built",
+    "timeline": "When I built it",
+    "github": "GitHub"
+  },
+  "kinds": [
+    {
+      "key": "Play",
+      "label": "Play",
+      "hue": 15
+    },
+    {
+      "key": "Tools",
+      "label": "Tools",
+      "hue": 210
+    },
+    {
+      "key": "Data",
+      "label": "Data",
+      "hue": 150
+    },
+    {
+      "key": "Agents",
+      "label": "Agents",
+      "hue": 280
+    },
+    {
+      "key": "Teaching",
+      "label": "Teaching",
+      "hue": 60
+    }
+  ],
+  "stages": [
+    {
+      "key": "Live",
+      "label": "Live"
+    },
+    {
+      "key": "Shipped",
+      "label": "Shipped"
+    },
+    {
+      "key": "Building",
+      "label": "On the bench"
+    },
+    {
+      "key": "Sketch",
+      "label": "Sketchbook"
+    }
+  ],
+  "books": {
+    "intro": "My Goodreads shelf since 2012.",
+    "goodreads": "Follow on Goodreads"
+  },
+  "bookHeadings": {
+    "current": "Reading now",
+    "last": "Last read",
+    "shelf": "The shelf",
+    "published": "When they were published",
+    "year": "By year read",
+    "queue": "Up next"
+  },
+  "aboutHeadings": {
+    "career": "Work & school",
+    "work": "Work",
+    "education": "School",
+    "recognition": "Recognition"
+  },
+  "pages": [
+    {
+      "route": "writing",
+      "label": "Writing"
+    },
+    {
+      "route": "projects",
+      "label": "Projects"
+    },
+    {
+      "route": "books",
+      "label": "Books"
+    },
+    {
+      "route": "about",
+      "label": "About"
+    }
+  ],
+  "jumpTo": "Jump to",
+  "footerHeadings": {
+    "follow": "Follow along",
+    "elsewhere": "Elsewhere"
+  },
+  "footerDescriptions": {
+    "substack": "Practical projects, experiments and essays on AI and Data Science.",
+    "wordpress": "Essays, book reviews, and drawings since 2008."
+  }
+}

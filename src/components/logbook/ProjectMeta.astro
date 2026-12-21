@@ -1,0 +1,19 @@
+---
+import type { ComponentProps } from "astro/types";
+import RepositoryStatus from "./RepositoryStatus.astro";
+import Stage from "./Stage.astro";
+import Dot from "./Dot.astro";
+interface Props {
+	kind: string;
+	hue: number;
+	stage: { key: string; label: string };
+	commits?: number;
+	status?: ComponentProps<typeof RepositoryStatus>["status"];
+}
+const { kind, hue, stage, commits, status } = Astro.props;
+---
+<span><Dot color={`oklch(58% .15 ${hue})`} />{kind} · <Stage {stage} /></span>
+{commits !== undefined && <span class="commit-count">
+	{commits.toLocaleString("en-US")} {commits === 1 ? "commit" : "commits"}
+	{status && <RepositoryStatus {status} compact/>}
+</span>}

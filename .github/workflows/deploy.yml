@@ -133,6 +133,9 @@ jobs:
       - name: Typecheck
         run: pnpm astro check
 
+      - name: Run regression tests
+        run: pnpm test
+
       - name: Validate analytics config
         run: |
           if [ "$PUBLIC_ENABLE_ANALYTICS" = "true" ]; then
@@ -158,14 +161,16 @@ jobs:
           PUBLIC_ANALYTICS_ALLOWED_HOSTS: ${{ vars.PUBLIC_ANALYTICS_ALLOWED_HOSTS }}
 
       - name: Deploy to Fly.io
-        run: >
-          flyctl deploy --remote-only
-          --build-arg PUBLIC_POSTHOG_KEY="$PUBLIC_POSTHOG_KEY"
-          --build-arg PUBLIC_POSTHOG_HOST="$PUBLIC_POSTHOG_HOST"
-          --build-arg PUBLIC_POSTHOG_UI_HOST="$PUBLIC_POSTHOG_UI_HOST"
-          --build-arg PUBLIC_ANALYTICS_ALLOWED_HOSTS="$PUBLIC_ANALYTICS_ALLOWED_HOSTS"
-          --build-secret GITHUB_TOKEN="$BUILD_GITHUB_TOKEN"
+        run: |
+          flyctl deploy --remote-only \
+            --build-arg PUBLIC_ENABLE_ANALYTICS="$PUBLIC_ENABLE_ANALYTICS" \
+            --build-arg PUBLIC_POSTHOG_KEY="$PUBLIC_POSTHOG_KEY" \
+            --build-arg PUBLIC_POSTHOG_HOST="$PUBLIC_POSTHOG_HOST" \
+            --build-arg PUBLIC_POSTHOG_UI_HOST="$PUBLIC_POSTHOG_UI_HOST" \
+            --build-arg PUBLIC_ANALYTICS_ALLOWED_HOSTS="$PUBLIC_ANALYTICS_ALLOWED_HOSTS" \
+            --build-secret GITHUB_TOKEN="$BUILD_GITHUB_TOKEN"
         env:
+          PUBLIC_ENABLE_ANALYTICS: ${{ vars.PUBLIC_ENABLE_ANALYTICS }}
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
           BUILD_GITHUB_TOKEN: ${{ secrets.BUILD_GITHUB_TOKEN }}
           PUBLIC_POSTHOG_KEY: ${{ secrets.PUBLIC_POSTHOG_KEY }}
