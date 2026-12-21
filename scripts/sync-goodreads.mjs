@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { publish, saveShelf } from "./publish-goodreads.mjs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
@@ -8,7 +8,7 @@ import { load } from "cheerio";
 import { siteConfig } from "../src/data/config.ts";
 import { libraryColumns, parseLibrary, snapshotSchema } from "../src/lib/books.ts";
 
-const directory = join(import.meta.dirname, "../data/goodreads");
+
 const profile = new URL(siteConfig.goodreads.profileUrl);
 const account = profile.pathname.split("/").at(-1);
 
@@ -28,33 +28,38 @@ function evaluate(fn, ...args) {
 	return browse("eval", "(" + fn.toString() + ")(..." + JSON.stringify(args) + ")").result;
 }
 
+// The initial status request can restore the old link after a premature click.
+// Goodreads reuses its URL, so verify that starting the export cleared the link.
+export function startExport() {
+	const button = document.querySelector(".js-LibraryExport");
+	if (!button || button.disabled || !document.querySelector("#exportFile a")) return "unavailable";
+	button.click();
+	return button.disabled && !document.querySelector("#exportFile a") ? "started" : "failed";
+}
+
 async function freshExport() {
 	browse("open", profile.origin + "/review/import", "--no-changes");
 	browse("wait", "header");
 	const signedIn = evaluate(() => location.origin === "https://www.goodreads.com" &&
 		document.querySelector('header a[href*="/user/show/"]')?.pathname.match(/\/user\/show\/(\d+)/)?.[1]);
 	if (signedIn !== account) throw Error("Sign in to the portfolio Goodreads account in Ardia on the Mini.");
-	const status = () => evaluate(() => ({
-		busy: document.querySelector(".js-LibraryExport")?.disabled,
-		ready: !!document.querySelector("#exportFile a"),
-	}));
-	if (status().busy !== false) throw Error("Goodreads export unavailable or already in progress.");
-	browse("click", ".js-LibraryExport");
-	if (!status().busy) throw Error("Goodreads did not start a fresh export.");
+	browse("wait", "#exportFile a");
+	const state = evaluate(startExport);
+	if (state === "unavailable") throw Error("Goodreads export unavailable or already in progress.");
+	if (state !== "started") throw Error("Goodreads did not start a fresh export.");
 	const until = Date.now() + 240000;
 	while (Date.now() < until) {
 		await wait(5000);
-		const { busy, ready } = status();
-		if (!busy && ready) {
-			const csv = evaluate(async () => {
-				const link = document.querySelector("#exportFile a");
-				if (link?.origin !== location.origin) return null;
-				const r = await fetch(link.href, { cache: "no-store", redirect: "error" });
-				return r.ok && r.headers.get("content-type")?.includes("text/csv") ? r.text() : null;
-			});
-			if (!csv) throw Error("Goodreads export download failed.");
-			return csv;
-		}
+		const csv = evaluate(async () => {
+			if (document.querySelector(".js-LibraryExport")?.disabled) return false;
+			const link = document.querySelector("#exportFile a");
+			if (link?.origin !== location.origin) return null;
+			const r = await fetch(link.href, { cache: "no-store", redirect: "error" });
+			return r.ok && r.headers.get("content-type")?.includes("text/csv") ? r.text() : null;
+		});
+		if (csv === false) continue;
+		if (!csv) throw Error("Goodreads export download failed.");
+		return csv;
 	}
 	throw Error("Goodreads export timed out.");
 }
@@ -154,34 +159,25 @@ export function snapshot(csv, page) {
 	return { library, metadata };
 }
 
-function sync({ library, metadata }) {
-	const file = join(directory, "library.csv");
-	const info = join(directory, "snapshot.json");
-	const previous = JSON.parse(readFileSync(info, "utf8"));
-	if (readFileSync(file, "utf8") === library &&
-		JSON.stringify(previous) === JSON.stringify({ ...metadata, fetchedAt: previous.fetchedAt })) return 0;
-	writeFileSync(file + ".tmp", library);
-	writeFileSync(info + ".tmp", JSON.stringify(metadata, null, 2) + "\n");
-	renameSync(file + ".tmp", file);
-	renameSync(info + ".tmp", info);
-	return 1;
-}
-
-export async function refresh(checkOnly) {
+export async function refresh(mode) {
+	let result;
 	try {
-		const csv = await freshExport();
-		const result = snapshot(csv, readPage);
-		return { ...result.metadata.counts, covers: Object.keys(result.metadata.covers).length,
-			reviews: Object.values(result.metadata.details).filter(d => d.review).length,
-			updated: checkOnly ? 0 : sync(result) };
+		result = snapshot(await freshExport(), readPage);
 	} finally {
 		browse("close");
 	}
+	const counts = { ...result.metadata.counts, covers: Object.keys(result.metadata.covers).length,
+		reviews: Object.values(result.metadata.details).filter(d => d.review).length };
+	if (mode === "--check") return { ...counts, updated: 0 };
+	if (mode === "--publish") return { ...counts, updated: await publish(result), verified: 1 };
+	return { ...counts, updated: saveShelf(join(import.meta.dirname, ".."), result) };
 }
 
 if (import.meta.main) {
 	try {
-		console.log(JSON.stringify(await refresh(process.argv.includes("--check"))));
+		const [mode, extra] = process.argv.slice(2);
+		if (extra || (mode && !["--check", "--publish"].includes(mode))) throw Error("Expected --check or --publish.");
+		console.log(JSON.stringify(await refresh(mode)));
 	} catch (error) {
 		console.error(error.name === "Error" ? error.message : "Goodreads validation failed.");
 		process.exitCode = 1;
