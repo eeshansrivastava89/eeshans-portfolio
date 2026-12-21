@@ -1,0 +1,55 @@
+name: Validate production image
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    # The build reads private history. Only run for the owner's own branches and PRs.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm astro check
+      - run: pnpm test
+
+      - name: Build the production Dockerfile without publishing
+        env:
+          BUILD_GITHUB_TOKEN: ${{ secrets.BUILD_GITHUB_TOKEN }}
+          PUBLIC_ENABLE_ANALYTICS: ${{ vars.PUBLIC_ENABLE_ANALYTICS }}
+          PUBLIC_POSTHOG_KEY: ${{ secrets.PUBLIC_POSTHOG_KEY }}
+          PUBLIC_POSTHOG_HOST: ${{ secrets.PUBLIC_POSTHOG_HOST }}
+          PUBLIC_POSTHOG_UI_HOST: ${{ vars.PUBLIC_POSTHOG_UI_HOST || 'https://us.posthog.com' }}
+          PUBLIC_ANALYTICS_ALLOWED_HOSTS: ${{ vars.PUBLIC_ANALYTICS_ALLOWED_HOSTS }}
+        run: |
+          docker build --tag portfolio-check \
+            --secret id=GITHUB_TOKEN,env=BUILD_GITHUB_TOKEN \
+            --build-arg PUBLIC_ENABLE_ANALYTICS \
+            --build-arg PUBLIC_POSTHOG_KEY \
+            --build-arg PUBLIC_POSTHOG_HOST \
+            --build-arg PUBLIC_POSTHOG_UI_HOST \
+            --build-arg PUBLIC_ANALYTICS_ALLOWED_HOSTS .
+
+      - name: Verify the running image against the CMS
+        env:
+          PUBLIC_ENABLE_ANALYTICS: ${{ vars.PUBLIC_ENABLE_ANALYTICS }}
+        run: |
+          docker run --detach --rm --publish 127.0.0.1:8080:8080 portfolio-check
+          curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:8080/ -o /dev/null
+          node scripts/check-image.mjs
