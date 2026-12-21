@@ -51,5 +51,6 @@ jobs:
           PUBLIC_ENABLE_ANALYTICS: ${{ vars.PUBLIC_ENABLE_ANALYTICS }}
         run: |
           docker run --detach --rm --publish 127.0.0.1:8080:8080 portfolio-check
-          curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:8080/ -o /dev/null
+          # Docker can reset an early connection before Nginx binds its port.
+          curl -fsS --max-time 5 --retry 5 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/ -o /dev/null
           node scripts/check-image.mjs
