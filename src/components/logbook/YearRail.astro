@@ -1,0 +1,9 @@
+---
+interface Props { year: number | string; summary: string; nested?: boolean }
+const { year, summary, nested } = Astro.props;
+const Heading = nested ? "h3" : "h2";
+---
+<section class="year-group" id={`y${year}`}>
+	<div class="year-rail"><Heading>{year}</Heading><p>{summary}</p></div>
+	<div class="year-entries"><slot /></div>
+</section>

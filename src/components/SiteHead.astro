@@ -1,0 +1,61 @@
+---
+import { siteConfig } from "@/data/config";
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	/** Share-card image (absolute URL or site path); posts pass their cover */
+	image?: string;
+}
+
+const {
+	title = siteConfig.title,
+	description = siteConfig.description,
+	canonical,
+	image = "/images/og-default.png",
+} = Astro.props;
+
+const fullTitle = title === siteConfig.title ? title : `${title} — ${siteConfig.title}`;
+// Share cards need absolute URLs; relative paths resolve against the site origin
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+
+const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY ?? '';
+const posthogHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? '';
+const posthogUiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST ?? 'https://us.posthog.com';
+const allowedHosts = import.meta.env.PUBLIC_ANALYTICS_ALLOWED_HOSTS ?? '';
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content={description} />
+<link rel="alternate" type="application/rss+xml" title={siteConfig.title} href="/rss.xml" />
+<link rel="canonical" href={canonical ?? pageUrl} />
+<title>{fullTitle}</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.title} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="generator" content={Astro.generator} />
+{import.meta.env.PUBLIC_ENABLE_ANALYTICS === "true" && posthogKey && posthogHost && allowedHosts.trim() && (
+	<script is:inline
+		data-ph-key={posthogKey}
+		data-ph-host={posthogHost}
+		data-ph-ui-host={posthogUiHost}
+		data-ph-allowed-hosts={allowedHosts}
+	>
+		var s=document.currentScript;
+		var allowed=(s.dataset.phAllowedHosts||"").split(",").map(function(h){return h.trim().toLowerCase()}).filter(Boolean);
+		if(allowed.includes(location.hostname.toLowerCase())){
+			!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(/\/$/, "")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+			posthog.init(s.dataset.phKey,{api_host:s.dataset.phHost,ui_host:s.dataset.phUiHost,person_profiles:"always",capture_pageview:true});
+		}
+	</script>
+)}

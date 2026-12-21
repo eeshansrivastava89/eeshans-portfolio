@@ -1,209 +1,65 @@
-# Content Editing Guide
+# Editing the portfolio
 
-Everything on this site is driven by content files. This guide tells you exactly where to edit every piece of content — no hunting through component code.
+## Edit locally
 
-## Architecture Overview
+1. Run `pnpm dev` from the portfolio checkout. Keep the terminal open.
+2. Open the [editor](http://127.0.0.1:4321/admin/) in desktop Chromium and the [live site](http://127.0.0.1:4321/) in another tab.
+3. Choose **Work with Local Repository**. Select the project root containing `.git`, `package.json` and `src`. Allow file edits for that folder. If prompted, click **Get Started**.
+4. Open **Settings → Site → Home**. Expand **Introduction and buttons**. Edit the headline or introduction, click **Save**, and check the live site tab.
+5. Check the changed files with `git status --short`. Review edits before committing or publishing. Stop the development server with Ctrl+C when finished.
 
-```
-Content (MDX/snapshots) ──→  Astro Pages  ──→  Built HTML
-      ↓                          ↓
-src/content/                src/pages/
-src/data/                   src/components/  (layout only, no hardcoded content)
-```
+Sveltia saves to the selected checkout. Leave **Commit Changes to Git** off. Saving does not push or deploy. The [field configuration](cms/config.yml) identifies the repository for Sveltia's [local folder workflow](https://sveltiacms.app/docs/workflows/local). Editing requires no GitHub sign-in. Treat Markdown and MDX as trusted code.
 
-**Rule of thumb:** If it's text, a link, a date, or a list of things — it's in a content file or a config file. Components only handle layout and styling.
+Use the development server for editing. Static builds and `pnpm preview` have no editor and do not follow changes to source files. If the folder button is disabled, open the address in desktop Chromium. If a validation error appears, correct the indicated field and save again.
 
----
+## Editing map
 
-## Where to Edit Everything
+Open [Settings → Site](http://127.0.0.1:4321/admin/#/collections/settings/entries/site) and select a tab. Expand a row to edit it. **Save** applies changes across all seven tabs. Use the live site tab for layout previews. Book genres, writing topics and the About biography are separate entries in Settings.
 
-### Site-wide Settings
+On desktop, the Projects, Work and school, and Recognition tables show key fields beside each entry. Choose **List View** for simpler rows. Smaller screens use the list automatically. The editor remembers your last tab. Use **Basics** to start a project or role. Switch between **Edit** and **Preview** to check Markdown.
 
-| What | File | Notes |
-|------|------|-------|
-| Site title, URL, description | `src/data/config.ts` | `title`, `description`, `url` — the description also shows under the name in the header |
-| Social links | `src/data/config.ts` → `socials` | URL, label, icon key per entry |
-| Nav bar links | `src/data/config.ts` | `nav` array |
-| Subscribe CTAs | `src/data/config.ts` → `subscribe` | Array with one entry per feed (`substack`, `wordpress`) — kicker, tagline, href |
-| Homepage hero | `src/data/config.ts` → `hero` | `headline` (the homepage's H1) and the one `pitch` sentence |
-| Homepage counts | `src/data/config.ts` → `homepage` | `feedItems`, `projectItems`, `github.weeks`, `github.repos`, `github.activity` — the only place these numbers live |
-| Goodreads panel counts | `src/data/config.ts` → `goodreads` | `profileUrl`, `handle` and the three shelf sizes — shelves shown in the reading panel |
+| Change | Source | What to keep stable |
+| --- | --- | --- |
+| Home introduction, buttons, featured projects and recent books | [Site](src/content/settings/site.json) → Home | Pick three distinct visible projects. Drag to change their order. |
+| Page titles, menu order and “Jump to” | Site → Navigation | Titles also control the Writing and Books headings on Home. Reordering keeps URLs intact. |
+| Project and book section names | Site → Projects or Books → Section headings and jump links | Each name also labels its jump link. Empty sections have no link. Books switches to the last read heading when no book is in progress. |
+| Page introductions and follow buttons | Site → Writing, Projects or Books | Home has separate, shorter button labels. |
+| Writing filters and related articles heading | Site → Writing | Channel labels also appear on articles. |
+| Footer headings and publication descriptions | Site → Footer | Edit The Asymptotic or Eeshan’s Blog independently. Both descriptions are required. |
+| Feed URLs, social profiles, author and description | [Site constants](src/data/config.ts) | Keep the canonical origin aligned with [Astro](astro.config.mjs). |
+| Project details | [Projects](src/content/projects/) | The filename without the Markdown extension is the permanent ID. The page reserves main, built, github and timeline. |
+| About | [Bio](src/content/other/about.mdx) and [portrait](public/images/art-profile-eeshan.jpeg) | Edit the text in Settings → About biography. Change section headings in Site → About. |
+| Work and school | [Experience](src/content/experience/) | In Basics, choose Work or School, enter the organization, role or degree, dates and display order. Details holds the description, Markdown and logo filename from `public/logos/`. |
+| Recognition | [Impact](src/content/impact/) | Use Show on site and Display order for the group. Expand an entry by title to edit its context or link. Lower numbers appear first. |
+| Writing overrides | [Topics](src/content/settings/taxonomy.json) | Key aliases and hidden topics by source slug. Each override references a post and topics from the same feed. Unknown references fail the build. Original archive URLs remain intact. |
+| Book genres and assignments | [Book genres](src/content/settings/books.json) | Match Goodreads Book Id strings to genre keys. Keep the IDs stable when changing labels. |
 
-### About Page
+## Projects
 
-| What | File | Notes |
-|------|------|-------|
-| Bio text (the paragraphs) | `src/content/other/about.mdx` | Standard MDX — bold, links, italics all work |
-| Profile photo | `public/images/art-profile-eeshan.jpeg` | Replace the file, same name |
-| Social links row | `src/data/config.ts` → `socials` | Icons keyed by `key` in `src/components/Icon.astro` |
-| Recognition categories | `src/content/impact/*.mdx` | One file per category (awards, podcasts, talks, etc.) |
-| Experience entries | `src/content/experience/*.mdx` | One file per role. Use `type: work` or `type: education` |
-| Company/education logos | `public/logos/*.png` | Add new logos here, reference filename in `logo` frontmatter field |
+Open [Projects](http://127.0.0.1:4321/admin/#/collections/projects) in Sveltia. Reload the editor after a repository is created, renamed or transferred. The local server uses `GITHUB_TOKEN` to list repositories owned by the configured GitHub account, including private repositories, archives and forks. The token stays on the server.
 
-### Homepage (dashboard layout)
+The [local Projects preview](http://127.0.0.1:4321/projects/) checks saved edits and GitHub visibility on every visit. It loads each repository’s commit history once per dev server session. Restart the server to pick up new commits. Production builds always fetch fresh history.
 
-| What | File | Notes |
-|------|------|-------|
-| Hero headline + pitch | `src/data/config.ts` → `hero` | The hero is the only H1 on the page |
-| GitHub Activity panel | `src/components/GitHubActivity.astro` | Heatmap + breakdown; window and repo rows come from `siteConfig.homepage.github`; data from the GitHub API (see below) |
-| Writing feed | Substack feed (via `pnpm refresh:substack`) | Latest `siteConfig.homepage.feedItems` posts (6) |
-| Blog feed | WordPress feed (via `pnpm refresh:wordpress`) | Latest `siteConfig.homepage.feedItems` posts (6) |
-| Which projects appear | `src/content/projects/*.mdx` → `date` | Newest `siteConfig.homepage.projectItems` shown as compact cards (6) |
+- **Check repository status.** In Table View the **GitHub** column shows the current repository name, access and any archive or fork labels. On narrow screens, open **Basics** to see these details. Cards use a lock for private repositories and a box for archives. The drawer spells out each label. GitHub supplies these attributes independently of project stage and site visibility.
+- **Show or hide a project.** Open the entry, choose **Basics**, change **Hide from site** and save. To hide a featured project, replace it first under **Settings → Site → Home → Featured projects**. Home requires three visible selections.
+- **Add a project.** Choose **Create New Entry → Basics → GitHub repository**. Select an unused repository. New projects start hidden. Complete the title, summary, category and stage. Choose an ID starting with a lowercase letter and use lowercase letters, digits and hyphens. The filename preserves the ID after creation.
+- **Finish the entry.** Fill in the description under **Details**, tools under **Links & tools**, and cover symbol under **Media**. Markdown, closing note, website, package, version and videos are optional. A note needs both a label and text. Media needs a poster in `public/videos/`. The `Live` stage controls the green indicator independently of the website link. Edit stage and category labels under **Settings → Site → Projects**.
+- **Check publication.** Turn off **Hide from site**, save and review the [local project page](http://127.0.0.1:4321/projects/). Visible private projects expose the copy you enter and aggregate commit activity. Only public repositories get an automatic Source link. Keep private identifiers out of your copy, URLs, media and project IDs. Saving changes only the checkout.
 
-### Projects Page
+Each project stores a fingerprint of the GitHub repository ID. Renaming a repository preserves the match. Recreating the same name requires a fresh selection. The site omits a missing match with a build warning. A missing Home selection, duplicate repository, failed inventory or failed history request stops the build. Check token access before changing a missing selection.
 
-| What | File | Notes |
-|------|------|-------|
-| All project data | `src/content/projects/*.mdx` | One file per project |
-| Featured flag | Frontmatter `featured` | Not used by the homepage (which shows newest 4) |
-| Project videos | Frontmatter `videoWebm`, `videoMp4`, `videoPoster` | Files go in `public/videos/`; poster + Demo button open the shared modal |
+Builds use the same token for profile data, repository metadata and read access to commits. Production supplies it via the existing `BUILD_GITHUB_TOKEN` secret. Use read-only access where possible. History counts non-merge commits from all authors on each visible default branch in UTC. The timeline and profile calendar start on Monday and end on the latest reported day. The contribution count covers the displayed cells.
 
-The projects frontmatter schema (`src/content.config.ts`): `title`, `hook`, `description`, `date`, `featured` (optional bool), `liveUrl`/`repoUrl` (optional URLs), `videoWebm`/`videoMp4`/`videoPoster` (optional).
+## Refreshing sources
 
-### Writing Page (Substack essays)
+- **Technical** reads `.cache/substack-feed.json`. The existing Worker supplies `pnpm refresh:substack`.
+- **Personal** reads `src/content/blog/*.json` from `pnpm refresh:wordpress`. File names preserve exact slugs including Unicode. The main workflow runs both jobs on schedule. Edit the source platforms or overrides to keep changes through refreshes.
+- **Reading** reads the [sanitized CSV](data/goodreads/library.csv) with [snapshot metadata](data/goodreads/snapshot.json). The Mini refreshes both together at 6:10 a.m. Pacific in the local checkout. Home uses confirmed finish dates. The year rail also includes logged dates and labels them. The publication timeline includes dated books on the current and read shelves. Keep the timestamp, shelf counts and cover URLs keyed by Book Id consistent with the same export. Supply shelves in display order, most recent first. If Date Read is missing, Date Added counts as logged. A review ID is independent of Book Id. Missing covers use the title.
 
-| What | File | Notes |
-|------|------|-------|
-| Post data | Substack feed (via `pnpm refresh:substack`) | Posts are sourced from Substack at build time — no local MDX |
-| Post pages | `src/pages/writing/[slug].astro` | Full posts render on-site; feed HTML is cleaned at build time by `renderPostHtml()` in `src/lib/substack.ts` |
-| External links | Set automatically from Substack | Post pages set `rel="canonical"` to the Substack URL |
-| Tag grouping sidebar | Computed from post tags at build time | No config — tags come from Substack |
+Edit ratings and your reviews on Goodreads. Use Sveltia for genre overrides. [The sync](scripts/sync-goodreads.mjs) matches the library to paginated shelf rows by Book Id and validates independent shelf counts. The drawer shows your review as plain text, hides marked spoilers, and displays available likes, comment counts, community ratings and edition details. No private notes, other readers’ comments or raw exports are written to the repository.
 
-### Blog Page (WordPress posts)
+Keep Ardia running on the Mac mini. If the session expires, sign back into [Goodreads](https://www.goodreads.com/review/import) in Ardia. In Loops → Settings → Jobs, select **Sync Goodreads** and **Run now**. The existing watchdog alerts you on failure and recovery. Successful runs update the local checkout through Syncthing. Publishing remains a separate step.
 
-| What | File | Notes |
-|------|------|-------|
-| Post data | WordPress feed (via `pnpm refresh:wordpress`) | Sourced from the public WordPress.com REST API at build time — no local MDX |
-| Post pages | `src/pages/blog/[slug].astro` | Full posts render on-site; HTML is cleaned at build time by `renderWordPressHtml()` in `src/lib/wordpress.ts` |
-| External links | Set automatically from WordPress | Post pages set `rel="canonical"` to the WordPress URL |
-| Year pages | `src/pages/blog/[year].astro` | One prebuilt page per year (`/blog/2011/` etc.) — shareable year filters |
+## Review
 
-### Recognition
-
-| What | File | Notes |
-|------|------|-------|
-| Each category | `src/content/impact/*.mdx` | One file per category |
-| Category icon | Frontmatter `icon` field | Maps to a lucide icon name in `src/components/Icon.astro` |
-| Show/hide a category | Frontmatter `visible` field | `true` or `false` |
-| Sort order | Frontmatter `order` field | Lower numbers appear first |
-
-### Experience & Education
-
-| What | File | Notes |
-|------|------|-------|
-| Each role | `src/content/experience/*.mdx` | One file per role |
-| Work vs education | Frontmatter `type` field | `"work"` or `"education"` |
-| Sort order | Frontmatter `order` field | Lower numbers appear first (1 = most recent) |
-| Company logo | Frontmatter `logo` field | Filename of image in `public/logos/` |
-
----
-
-## Adding New Content
-
-### Add a new project
-
-1. Create `src/content/projects/my-project.mdx`
-2. Required frontmatter: `title`, `hook`, `description`, `date`
-3. Optional: `featured`, `liveUrl`, `repoUrl`, `videoWebm`/`videoMp4`/`videoPoster`
-4. Build to verify: `pnpm build`
-
-### Add a new essay (Substack)
-
-1. Publish on Substack — the site picks it up on the next refresh
-2. Refresh locally: `pnpm refresh:substack`, then `pnpm build`
-3. CI refreshes the snapshot every 4 hours on schedule
-
-### Add a new blog post (WordPress)
-
-1. Publish on WordPress — the site picks it up on the next refresh
-2. Refresh locally: `pnpm refresh:wordpress`, then `pnpm build`
-3. CI refreshes the snapshot every 4 hours on schedule
-
-### Add a new recognition category
-
-1. Create `src/content/impact/my-category.mdx`
-2. Frontmatter: `title`, `icon` (lucide icon name), `visible`, `order`, `items` array
-3. If the icon name isn't in `src/components/Icon.astro`, add the SVG mapping there
-4. Build to verify: `pnpm build`
-
-### Add a new work/education entry
-
-1. Create `src/content/experience/my-role.mdx`
-2. Frontmatter: `timespan`, `title`, `company`, `type`, `order`
-3. Optional: `description`, `logo` (filename in `public/logos/`)
-4. Build to verify: `pnpm build`
-
-### Add a social link
-
-1. Add an entry to `src/data/config.ts` → `socials` array: `{ key: "myservice", label: "My Service", href: "https://..." }`
-2. Add the SVG to `src/data/icons.ts` keyed by the same `key`
-3. Build to verify: `pnpm build`
-
----
-
-## Content That Comes From External Sources
-
-### GitHub Activity (homepage sidebar)
-
-Fetched at **build time** from the GitHub GraphQL API using `GITHUB_TOKEN`.
-- Cache file: `.cache/github-data.json` (gitignored)
-- Refresh: happens automatically during `pnpm build`, or by deleting the cache file
-- Data source: `src/lib/github.ts`
-
-### Substack Posts
-
-Fetched by running `pnpm refresh:substack` (or automatically in CI on schedule).
-- Cache file: `.cache/substack-feed.json` (committed)
-- Refresh script: `scripts/refresh-substack.mjs` (via the substack-proxy Cloudflare Worker)
-- Data source: `src/lib/substack.ts`
-- Posts are sourced entirely from Substack — no local MDX files.
-
-### WordPress Posts
-
-Fetched by running `pnpm refresh:wordpress` (or automatically in CI on schedule).
-- Content: `src/content/blog/<slug>.json` — one committed file per post; the file name **is** the entry id and therefore the URL
-- Refresh script: `scripts/refresh-wordpress.mjs` (public WordPress.com REST API, no proxy) — rewrites every file and deletes files for posts that disappeared upstream, so a refresh is a per-post diff
-- Schema and HTML rendering: `src/content.config.ts` + `src/lib/wordpress.ts`
-- Posts are sourced entirely from WordPress — no local MDX files.
-
-### Goodreads Shelf (homepage sidebar)
-
-**Hand-maintained and frozen.** Goodreads retired the `/review/list_rss` shelves and now
-disallows it in `robots.txt`, so nothing can rebuild this snapshot automatically — it is
-no longer part of the 4-hour CI run.
-- Cache file: `.cache/goodreads.json` (committed) — edit the shelves here, then update `fetchedAt`
-- The panel renders `fetchedAt` as an "as of Oct 26, 2026" line, so an ageing snapshot stays
-  honest. An undated or malformed snapshot fails the build instead of claiming to be current.
-- `scripts/refresh-goodreads.mjs` and `pnpm refresh:goodreads` remain in the repo but **cannot
-  succeed**; they are kept only so the decision stays reversible if Goodreads restores the feed.
-- Data source: `src/lib/goodreads.ts`
-- Shelf sizes and the profile link: `src/data/config.ts` → `goodreads`
-- A missing or malformed snapshot stops the build — the panel never renders half-empty
-
----
-
-## File Map
-
-```
-src/
-├── content/
-│   ├── blog/              ← WordPress posts, one JSON file per post (generated)
-│   ├── projects/          ← Project data (MDX)
-│   ├── experience/         ← Work & education timeline (MDX)
-│   ├── impact/             ← Recognition categories (MDX)
-│   └── other/
-│       └── about.mdx       ← About page bio text
-├── data/
-│   └── config.ts           ← Site-wide settings, socials, nav, subscribe CTAs
-├── components/             ← Layout & styling only (no hardcoded content)
-├── pages/                  ← Page templates (pull content from collections)
-└── lib/                    ← GitHub, Substack, WordPress, build cache
-```
-
-```
-public/
-├── images/                  ← Profile photo
-│   └── art-profile-eeshan.jpeg
-├── logos/                   ← Company/education logos
-└── videos/                  ← Project demo videos
-```
+Run `pnpm test`, `pnpm astro check` and `pnpm build`. Review the resulting routes at mobile and desktop widths in both themes. Check links, filters, media playback and drawer navigation. A push to main can publish the change.

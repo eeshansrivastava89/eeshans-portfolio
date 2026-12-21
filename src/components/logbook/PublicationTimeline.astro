@@ -1,0 +1,64 @@
+---
+import type { Book } from "@/data/reading";
+import { publicationTimeline, yearLabel } from "@/lib/publications";
+import BookCover from "./BookCover.astro";
+
+interface Props { heading: string; timeline: NonNullable<ReturnType<typeof publicationTimeline<Book>>> }
+const { timeline } = Astro.props;
+---
+<section class="section" id="published">
+	<div class="section-head">
+		<h2>{Astro.props.heading}</h2>
+		<span class="note" aria-live="polite"></span>
+	</div>
+	<div class="tm-wrap">
+		<div class="tm" tabindex="0" role="region" aria-label="Publication timeline">
+			<div class="tm-track" data-list style={{ width: timeline.width + "px", "--lanes": timeline.lanes }}>
+				{timeline.items.map(({ book, year, left, top }) =>
+					<button class="tm-book" type="button" data-detail={book.key} data-genre={book.genre}
+						aria-haspopup="dialog" data-year={yearLabel(year)} aria-label={`${book.title}, ${yearLabel(year)}`}
+						title={`${book.short}, ${yearLabel(year)}`} style={{ left: left + "px", top: top + "px" }}>
+						<BookCover {book} />
+					</button>
+				)}
+				<div class="tm-axis">
+					{timeline.ticks.map(t => <span class="tm-tick" style={{left:t.left+"px"}}>{yearLabel(t.year)}</span>)}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<script>
+	const section = document.querySelector("#published")!;
+	const timeline = section.querySelector<HTMLElement>(".tm")!;
+	const books = [...section.querySelectorAll<HTMLElement>(".tm-book")];
+	function update(genre = "") {
+		for (const book of books) book.hidden = !!genre && book.dataset.genre !== genre;
+		const selected = books.filter(b => !b.hidden);
+		const years = selected.map(b => b.dataset.year);
+		section.querySelector(".note")!.textContent = years.length
+			? `${years.length} ${years.length === 1 ? "book" : "books"} · ${years[0]}${years.length > 1 ? " to " + years.at(-1) : ""} · drag or scroll ↔`
+			: "No publication dates for this selection.";
+		timeline.hidden = !years.length;
+		if (years.length) timeline.scrollLeft = selected.at(-1)!.offsetLeft + 100 - timeline.clientWidth;
+	}
+	document.querySelector("#the-shelf")?.addEventListener("filterchange", event => update((event as CustomEvent).detail.genre));
+	update();
+	let start = 0, left = 0, dragging = false;
+	timeline.addEventListener("pointerdown", e => {
+		dragging = false;
+		if (e.pointerType !== "mouse" || e.button !== 0) return;
+		start = e.clientX;
+		left = timeline.scrollLeft;
+	});
+	timeline.addEventListener("pointermove", e => {
+		if (e.pointerType !== "mouse" || e.buttons !== 1) return;
+		if (Math.abs(e.clientX - start) > 4) {
+			dragging = true;
+			timeline.setPointerCapture(e.pointerId);
+			timeline.scrollLeft = left + start - e.clientX;
+		}
+	});
+	timeline.addEventListener("dragstart", e => e.preventDefault());
+	timeline.addEventListener("click", e => { if (dragging && e.detail) e.stopPropagation(); });
+</script>

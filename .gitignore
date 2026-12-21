@@ -1,5 +1,6 @@
 # dependencies
 node_modules/
+.pnpm-store/
 
 # build output
 dist/
@@ -9,6 +10,9 @@ dist/
 
 # cache (substack snapshot is committed for offline builds)
 .cache/github-data.json
+.wrangler/
+.dev.vars
+.dev.vars.*
 
 # environment
 .env

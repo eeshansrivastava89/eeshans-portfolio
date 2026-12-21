@@ -1,0 +1,75 @@
+---
+import Shell from "./Shell.astro";
+import FollowButton from "@/components/FollowButton.astro";
+import ArchiveLinks from "@/components/logbook/ArchiveLinks.astro";
+import EntryList from "@/components/logbook/EntryList.astro";
+import FilterBar from "@/components/logbook/FilterBar.astro";
+import { siteConfig } from "@/data/config";
+import { site, pageTitle } from "@/data/settings";
+import { allWriting, archiveLinks } from "@/data/writing";
+
+interface Props { personal?: boolean }
+const { personal = false } = Astro.props;
+const all = await allWriting();
+const entries = personal ? all.filter(e => e.feed === "blog") : all;
+const title = pageTitle("writing");
+const options = [{ value: "", label: "All", count: all.length },
+	...Object.entries(site.channels).map(([value, label]) => ({
+		value, label, count: all.filter(e => e.feed === value).length,
+	})),
+];
+const topics = Object.fromEntries((personal ? options.slice(0, 1) : options).map(({ value: source }) => {
+	const tags = entries.filter(e => !source || e.feed === source).flatMap(e => e.topics);
+	const sorted = Array.from(Map.groupBy(tags, t => t.slug), ([value, tags]) =>
+		({ value, label: `${tags[0].name} (${tags.length})`, count: tags.length }),
+	).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+	return [source, sorted];
+}));
+const description = site.writing.intro;
+---
+<Shell {title} active="writing" {description}>
+	<header class="page-head">
+		<div class="page-head-row">
+			<div><h1 class="title">{title}</h1><p class="lede">{description}</p></div>
+			<div class="page-actions">
+				{siteConfig.subscribe.map(({ feed, href }) =>
+					<FollowButton {feed} {href} label={site.writing[feed]} />
+				)}
+			</div>
+		</div>
+	</header>
+	<section id="archive" class="section" aria-label="Writing archive" data-filters>
+		{personal ? <FilterBar name="source" label="Filter writing by kind" {options} {topics}>
+			<nav class="chips" aria-label="Writing feeds">
+				{options.map(({ value, label, count }) =>
+					<a class="chip" href={value === "blog" ? "/blog/" : value ? "/writing/?source=writing" : "/writing/"}
+						aria-current={value === "blog" ? "page" : undefined}>{label} <span>{count}</span></a>)}
+			</nav>
+		</FilterBar> : <FilterBar name="source" label="Filter writing by kind" {options} {topics} />}
+		<EntryList {entries}/>
+		<p hidden class="empty" role="status">No entries match this filter.</p>
+		{Object.entries(site.channels).map(([feed, label]) =>
+			<ArchiveLinks label={`${label} archives`} links={archiveLinks(all.filter(e => e.feed === feed))}/>
+		)}
+	</section>
+</Shell>
+<script>
+	const archive = document.querySelector("#archive")!;
+	const all = archive.querySelector<HTMLAnchorElement>(".chips a:first-child");
+	archive.addEventListener("filterchange", event => {
+		const { source, topic } = (event as CustomEvent).detail;
+		if (all) all.search = topic ? new URLSearchParams({ topic }).toString() : "";
+		let total = 0;
+		for (const group of archive.querySelectorAll<HTMLElement>(".year-group")) {
+			let count = 0;
+			for (const row of group.querySelectorAll<HTMLElement>(".entry")) {
+				row.hidden = !!(source && row.dataset.source !== source || topic && !row.dataset.topics?.split(" ").includes(topic));
+				if (!row.hidden) count++;
+			}
+			group.hidden = !count;
+			group.querySelector("p")!.textContent = `${count} ${count === 1 ? "entry" : "entries"}`;
+			total += count;
+		}
+		archive.querySelector<HTMLElement>(".empty")!.hidden = !!total;
+	});
+</script>

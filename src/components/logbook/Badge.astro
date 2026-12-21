@@ -1,0 +1,4 @@
+---
+interface Props { feed: "writing" | "blog" }
+---
+<span class:list={["kind-badge", Astro.props.feed === "writing" ? "kind-tech" : "kind-personal"]}><slot /></span>

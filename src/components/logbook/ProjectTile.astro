@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from "astro/types";
+import ProjectCover from "./ProjectCover.astro";
+import ProjectMeta from "./ProjectMeta.astro";
+import { tracked } from "@/lib/analytics";
+
+type Props = ComponentProps<typeof ProjectCover> & ComponentProps<typeof ProjectMeta> & {
+	title: string;
+	tagline: string;
+	kindKey: string;
+};
+const { id, title, tagline, kindKey } = Astro.props;
+---
+<button type="button" class="tile" data-kind={kindKey} data-detail={id} aria-haspopup="dialog"
+	{...tracked("project_clicked", { project: title, link_type: "detail", placement: "wall" })}>
+	<span class="tile-media"><ProjectCover {...Astro.props} /></span>
+	<span class="tile-body">
+		<span class="tile-name">{title}</span>
+		<span class="tile-tagline">{tagline}</span>
+		<span class="tile-meta"><ProjectMeta {...Astro.props} /></span>
+	</span>
+</button>

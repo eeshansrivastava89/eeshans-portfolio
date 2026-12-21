@@ -1,29 +1,109 @@
 ---
-import BaseLayout from "@/layouts/Base.astro";
-import ProjectCardContent from "@/components/ProjectCardContent.astro";
-import { getProjects } from "@/data/content";
+import EntryBody from "@/components/logbook/EntryBody.astro";
+import Shell from "@/layouts/Shell.astro";
+import FollowButton from "@/components/FollowButton.astro";
+import FilterBar from "@/components/logbook/FilterBar.astro";
+import RepositoryStatus from "@/components/logbook/RepositoryStatus.astro";
+import ProjectTile from "@/components/logbook/ProjectTile.astro";
+import ProjectCover from "@/components/logbook/ProjectCover.astro";
+import DetailDrawer from "@/components/logbook/DetailDrawer.astro";
+import WeekGrid from "@/components/logbook/WeekGrid.astro";
+import JumpLinks from "@/components/logbook/JumpLinks.astro";
+import Stage from "@/components/logbook/Stage.astro";
+import Dot from "@/components/logbook/Dot.astro";
+import Tag from "@/components/logbook/Tag.astro";
+import { tracked } from "@/lib/analytics";
+import { getWork } from "@/data/work";
+import { formatDate } from "@/lib/dates";
+import { siteConfig } from "@/data/config";
+import { site, pageTitle } from "@/data/settings";
 
-const projects = await getProjects();
+const { profile, calendar, axis, projects, rows } = await getWork();
+const title = pageTitle("projects");
+const sections = { ...site.projectHeadings, timeline: rows.length ? site.projectHeadings.timeline : null };
+const github = siteConfig.socials.find(s => s.key === "github")!;
+const options = [{ value: "", label: "All", count: projects.length }, ...site.kinds.map(({ key, label, hue }) => ({
+	value: key, label, count: projects.filter(p => p.kindKey === key).length, color: `oklch(58% .15 ${hue})`,
+})).filter(o => o.count)];
+const stats = [
+	[profile.followers, "followers"], [profile.totalStars, "stars"], [profile.publicRepos, "public repos"],
+	[calendar.flatMap(row => row.values).reduce((a, b) => a + b, 0), "contributions in this period"],
+];
+function points(weeks: number[]) {
+	const max = Math.max(1, ...weeks);
+	return weeks.map((n, i) => `${i / (weeks.length - 1) * 380},${42 - 40 * n / max}`).join(" ");
+}
 ---
-
-<BaseLayout
-	title="Projects"
-	description={`Open-source projects by Eeshan Srivastava: ${projects.map((p) => p.data.title).join(", ")}.`}
-	activePage="/projects"
->
-	<h1 class="page-title mb-6">Projects</h1>
-	<div class="project-grid">
-		{projects.map((project) => (
-			<ProjectCardContent
-				placement="projects_card"
-				title={project.data.title}
-				hook={project.data.hook}
-				liveUrl={project.data.liveUrl}
-				repoUrl={project.data.repoUrl}
-				videoWebm={project.data.videoWebm}
-				videoMp4={project.data.videoMp4}
-				videoPoster={project.data.videoPoster}
-			/>
-		))}
-	</div>
-</BaseLayout>
+<Shell {title} active="projects" description={site.projects.intro}>
+	<header class="page-head">
+		<div class="page-head-row">
+			<div><h1 class="title">{title}</h1><p class="lede">{site.projects.intro}</p></div>
+			<div class="page-actions"><FollowButton href={github.href} feed="github" label={site.projects.github}/></div>
+		</div>
+		<JumpLinks {sections} />
+	</header>
+	<section id="built" class="section" data-filters>
+		<div class="section-head"><h2>{sections.built}</h2><span class="note" role="status"></span></div>
+		<FilterBar name="kind" label="Filter projects by kind" {options}/>
+		<div class="wall" data-list>{projects.map(p => <ProjectTile {...p} commits={p.activity.commits}/>)}</div>
+	</section>
+	{sections.timeline && <section id="timeline" class="section">
+		<div class="section-head"><h2>{sections.timeline}</h2><span class="note">{axis.range}</span></div>
+		<WeekGrid {axis} kind="timeline" {rows}/>
+	</section>}
+	<section id="github" class="section">
+		<div class="section-head"><h2>{sections.github}</h2><span class="note">{axis.range}</span></div>
+		<div class="gh-meta">{stats.map(([count, label]) => <span><b>{count.toLocaleString("en-US")}</b> {label}</span>)}</div>
+		<WeekGrid {axis} kind="calendar" rows={calendar}/>
+	</section>
+	<DetailDrawer>
+		{projects.map(p => <template data-key={p.id}>
+			<span data-caption><Stage stage={p.stage}/></span>
+			<div class="side-media">
+				{p.media?.video || p.media?.webm
+					? <video data-project={p.title} poster={p.poster} controls muted playsinline preload="none" aria-label={p.title + " demo"}>
+						{p.media.webm && <source src={p.media.webm} type="video/webm"/>}
+						{p.media.video && <source src={p.media.video} type="video/mp4"/>}
+					</video>
+					: <ProjectCover {...p}/>}
+			</div>
+			<div class="side-in">
+				<div class="byline"><span class="byline-kind"><Dot color={`oklch(58% .15 ${p.hue})`}/>{p.kind}</span>{p.version && <span>v{p.version}</span>}</div>
+				<h2>{p.title}</h2>
+				<p class="big">{p.tagline}</p><p>{p.what}</p>
+				{p.entry.body?.trim() && <EntryBody entry={p.entry} />}
+				<div class="label">Built with</div><div class="tags">{p.stack.map(t => <Tag>{t}</Tag>)}</div>
+				<RepositoryStatus status={p.status}/>
+				{p.activity.first && p.last && <>
+					<div class="label">{p.activity.commits.toLocaleString("en-US")} {p.activity.commits === 1 ? "commit" : "commits"} since {formatDate(new Date(p.activity.first))}, last {formatDate(new Date(p.last))}</div>
+					<svg viewBox="0 0 380 44" width="100%" height="44" preserveAspectRatio="none" aria-hidden="true">
+						<polyline points={`0,44 ${points(p.activity.weeks)} 380,44`} fill={`oklch(70% .14 ${p.hue} / .25)`} stroke={`oklch(60% .15 ${p.hue})`} stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+					</svg>
+				</>}
+				{p.note && <><div class="label">{p.note.label}</div><p>{p.note.text}</p></>}
+				{(p.live || p.npm || p.repo) && <div class="actions">
+					{p.live && <a class="btn go" href={p.live} target="_blank" rel="noopener" {...tracked("project_clicked",{project:p.title,link_type:"live",placement:"drawer"})}>Visit site ↗</a>}
+					{p.npm && <a class="btn" href={"https://www.npmjs.com/package/"+p.npm} {...tracked("project_clicked",{project:p.title,link_type:"npm",placement:"drawer"})}>npm</a>}
+					{p.repo && <a class="btn" href={p.repo} {...tracked("project_clicked",{project:p.title,link_type:"source",placement:"drawer"})}>Source</a>}
+				</div>}
+			</div>
+		</template>)}
+	</DetailDrawer>
+</Shell>
+<script>
+	import { track } from "@/lib/analytics";
+	const played = new WeakSet<HTMLVideoElement>();
+	document.addEventListener("play", ({ target }) => {
+		if (target instanceof HTMLVideoElement && !played.has(target)) {
+			played.add(target);
+			track("demo_opened", { project: target.dataset.project, placement: "drawer" });
+		}
+	}, true);
+	const built = document.querySelector("#built")!;
+	built.addEventListener("filterchange", e => {
+		const { kind } = (e as CustomEvent).detail;
+		const tiles = [...built.querySelectorAll<HTMLElement>(".tile")];
+		for (const tile of tiles) tile.hidden = !!kind && tile.dataset.kind !== kind;
+		built.querySelector(".note")!.textContent = kind ? `${tiles.filter(t => !t.hidden).length} of ${tiles.length}` : "";
+	});
+</script>

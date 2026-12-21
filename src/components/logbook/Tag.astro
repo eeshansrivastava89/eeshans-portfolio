@@ -1,0 +1,6 @@
+---
+interface Props { href?: string }
+const { href } = Astro.props;
+const Tag = href ? "a" : "span";
+---
+<Tag class="tag-pill" {href}><slot /></Tag>

@@ -4,20 +4,24 @@ import Icon from "@/components/Icon.astro";
 
 interface Props {
 	/** Which feed — drives the icon and the analytics placement */
-	feed: "substack" | "wordpress";
+	feed: "substack" | "wordpress" | "github" | "goodreads";
+	placement?: "follow" | "hero";
 	label: string;
 	href: string;
 }
 
-const { feed, label, href } = Astro.props;
+const { feed, label, href, placement = "follow" } = Astro.props;
+const analytics = feed === "github" || feed === "goodreads"
+	? tracked(`${feed}_clicked`, { target: "profile" })
+	: tracked("subscribe_clicked", { channel: feed, placement });
 ---
 
 <a
 	href={href}
 	target="_blank"
 	rel="noopener noreferrer"
-	class="btn pressable"
-	{...tracked("subscribe_clicked", { channel: feed, placement: "follow" })}
+	class={`follow-link feed-${feed}`}
+	{...analytics}
 >
 	<Icon name={feed} size={13} />
 	{label}

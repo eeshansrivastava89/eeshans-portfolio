@@ -4,14 +4,13 @@ import path from "node:path";
 const CACHE_DIR = path.join(process.cwd(), ".cache");
 
 /**
- * Fetches data from a URL with write-through caching.
+ * Refreshes a named build snapshot.
  *
  * Always fetches fresh data. If the fetch succeeds and the serialized
  * result differs from the cached file, writes the new data to cache.
  * If the fetch fails, throws — no silent fallback to stale cache.
  */
-export async function fetchWithCache<T>(
-	url: string,
+export async function refreshSnapshot<T>(
 	cacheKey: string,
 	fetcher: () => Promise<T>,
 ): Promise<T> {

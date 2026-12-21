@@ -1,0 +1,25 @@
+{
+  "writing": {
+    "aliases": {
+      "ab-testing": "A/B testing",
+      "local-ai": "Local AI",
+      "ai": "AI",
+      "build-in-public": "Build in public",
+      "text-analysis": "Text analysis",
+      "data-science": "Data science",
+      "codex": "Codex",
+      "claude": "Claude",
+      "culture": "Culture",
+      "experimentation": "Experimentation"
+    },
+    "hidden": [
+      "essay"
+    ],
+    "overrides": []
+  },
+  "blog": {
+    "aliases": {},
+    "hidden": [],
+    "overrides": []
+  }
+}

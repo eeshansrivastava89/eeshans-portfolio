@@ -1,0 +1,12 @@
+---
+import type { Book } from "@/data/reading";
+interface Props { book: Book; class?: string }
+const { book, class: className } = Astro.props;
+---
+{book.cover
+	? <img src={book.cover} alt="" class:list={["book-art", className]} loading="lazy" />
+	: <span class:list={["book-art", "no-cover", className]} aria-hidden="true"><span>{book.short}</span></span>}
+<style>
+	.no-cover { display: grid; place-items: center; aspect-ratio: 2/3; overflow: hidden; overflow-wrap: anywhere; background: var(--paper-deep); color: var(--ink); padding: 4px; font-size: 11px; line-height: 1.25; }
+	.no-cover span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+</style>

@@ -1,0 +1,5 @@
+---
+interface Props { stage: { key: string; label: string } }
+const {stage} = Astro.props;
+---
+<span class:list={{"stage-live": stage.key === "Live"}}>{stage.label}</span>

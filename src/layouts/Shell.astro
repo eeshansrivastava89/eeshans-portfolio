@@ -1,0 +1,32 @@
+---
+import type { ComponentProps } from "astro/types";
+import SiteHead from "@/components/SiteHead.astro";
+import ClickAnalytics from "@/components/ClickAnalytics.astro";
+import { site } from "@/data/settings";
+import Nav from "@/components/logbook/Nav.astro";
+import Footer from "@/components/logbook/Footer.astro";
+import "../styles/logbook.css";
+
+type Props = ComponentProps<typeof SiteHead> & Pick<ComponentProps<typeof Nav>, "active">;
+const { pages } = site;
+const { active, ...metadata } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<SiteHead {...metadata} />
+		<script is:inline>
+			try {
+				const mode = localStorage.getItem("theme");
+				if (mode === "dark" || mode === "light") document.documentElement.dataset.theme = mode;
+			} catch { /* The CSS system preference works without storage. */ }
+		</script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<Nav {pages} {active} />
+		<main class="wrap" id="main" tabindex="-1"><slot /></main>
+		<Footer />
+		<ClickAnalytics />
+	</body>
+</html>

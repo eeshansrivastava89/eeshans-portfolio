@@ -1,0 +1,381 @@
+# yaml-language-server: $schema=../node_modules/@sveltia/cms/schema/sveltia-cms.json
+app_title: Portfolio editor
+# Sveltia requires a Git backend for its local folder picker. No auth service runs here.
+backend:
+  name: github
+  repo: eeshansrivastava89/eeshans-portfolio
+  base_url: http://127.0.0.1:4321
+  auth_methods: [oauth]
+media_folder: public/images
+public_folder: /images
+editor: { second_pane: false }
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Site
+        file: src/content/settings/site.json
+        editor: &form { preview: false }
+        field_groups:
+          - name: homePage
+            label: Home
+            fields:
+              - name: hero
+                label: Introduction and buttons
+                widget: object
+                collapsed: auto
+                summary: "{{fields.headline}}"
+                fields:
+                  - { name: headline, label: Headline, widget: string }
+                  - { name: pitch, label: Introduction, widget: text }
+                  - { name: about, label: About button, widget: string }
+                  - { name: substack, label: Substack button, widget: string }
+                  - { name: wordpress, label: WordPress button, widget: string }
+                  - { name: metaDescription, label: Search description, widget: text }
+              - { name: selectedHeading, label: Featured projects heading, widget: string }
+              - name: selectedProjects
+                label: Featured projects
+                hint: Drag to reorder the three projects shown on Home.
+                widget: list
+                minimize_collapsed: true
+                min: 3
+                max: 3
+                field:
+                  name: project
+                  label: Project
+                  widget: relation
+                  collection: projects
+                  value_field: "{{slug}}"
+                  display_fields: [title]
+                  search_fields: [title]
+                  filters: [{ field: hidden, values: [false] }]
+              - { name: recentHeading, label: Recently finished books heading, widget: string }
+          - name: writingPage
+            label: Writing
+            fields:
+              - name: writing
+                label: Introduction, buttons and related articles
+                widget: object
+                collapsed: auto
+                summary: "{{fields.intro}}"
+                fields:
+                  - &intro { name: intro, label: Introduction, widget: text }
+                  - { name: substack, label: Substack button, widget: string }
+                  - { name: wordpress, label: WordPress button, widget: string }
+                  - { name: keepReading, label: Related articles heading, widget: string }
+              - name: channels
+                label: Filter and article labels
+                widget: object
+                collapsed: auto
+                summary: "{{fields.writing}} · {{fields.blog}}"
+                fields:
+                  - { name: writing, label: Substack, widget: string }
+                  - { name: blog, label: WordPress, widget: string }
+          - name: projectsPage
+            label: Projects
+            fields:
+              - name: projects
+                label: Introduction and GitHub button
+                widget: object
+                collapsed: auto
+                summary: "{{fields.intro}}"
+                fields:
+                  - *intro
+                  - { name: github, label: GitHub button, widget: string }
+              - name: projectHeadings
+                label: Section headings and jump links
+                widget: object
+                collapsed: auto
+                summary: "{{fields.built}} · {{fields.timeline}} · {{fields.github}}"
+                fields:
+                  - { name: built, label: Project grid, widget: string }
+                  - { name: timeline, label: Project timeline, widget: string }
+                  - { name: github, label: Contribution calendar, widget: string }
+              - name: kinds
+                label: Project filters
+                label_singular: filter
+                widget: list
+                min: 1
+                collapsed: auto
+                minimize_collapsed: true
+                summary: "{{fields.label}}"
+                fields: &colors
+                  - &key { name: key, label: Key, widget: string, hint: Keep existing keys stable. }
+                  - &label { name: label, label: Label, widget: string }
+                  - { name: hue, label: Color hue, widget: number, min: 0, max: 359, value_type: int }
+              - name: stages
+                label: Project stages
+                label_singular: stage
+                widget: list
+                min: 1
+                collapsed: auto
+                minimize_collapsed: true
+                summary: "{{fields.label}}"
+                fields: [*key, *label]
+          - name: booksPage
+            label: Books
+            fields:
+              - name: books
+                label: Introduction and Goodreads button
+                widget: object
+                collapsed: auto
+                summary: "{{fields.intro}}"
+                fields:
+                  - *intro
+                  - { name: goodreads, label: Goodreads button, widget: string }
+              - name: bookHeadings
+                label: Section headings and jump links
+                widget: object
+                collapsed: auto
+                summary: "{{fields.current}} · {{fields.shelf}} · {{fields.published}} · {{fields.year}} · {{fields.queue}}"
+                fields:
+                  - { name: current, label: Current book, widget: string }
+                  - { name: last, label: When no book is in progress, widget: string }
+                  - { name: shelf, label: Bookshelf, widget: string }
+                  - { name: published, label: Publication timeline, widget: string }
+                  - { name: year, label: Reading history, widget: string }
+                  - { name: queue, label: Reading list, widget: string }
+          - name: aboutPage
+            label: About
+            fields:
+              - name: aboutHeadings
+                label: Section headings
+                widget: object
+                hint: Edit the biography under Settings → About biography.
+                fields:
+                  - { name: career, label: Experience and education, widget: string }
+                  - { name: work, label: Employment, widget: string }
+                  - { name: education, label: Education, widget: string }
+                  - { name: recognition, label: Recognition, widget: string }
+          - name: navigation
+            label: Navigation
+            fields:
+              - name: pages
+                label: Page titles and menu order
+                hint: Drag to reorder. Writing and Books also set the corresponding Home headings.
+                widget: list
+                min: 4
+                max: 4
+                collapsed: auto
+                summary: "{{fields.label}} · /{{fields.route}}/"
+                fields:
+                  - { name: route, widget: hidden }
+                  - *label
+              - { name: jumpTo, label: Jump links prefix, widget: string }
+          - name: footer
+            label: Footer
+            fields:
+              - name: footerHeadings
+                label: Section headings
+                widget: object
+                fields:
+                  - { name: follow, label: Publications, widget: string }
+                  - { name: elsewhere, label: Social links, widget: string }
+              - name: footerDescriptions
+                label: Publication descriptions
+                widget: object
+                collapsed: auto
+                summary: "{{fields.substack}} · {{fields.wordpress}}"
+                fields:
+                  - { name: substack, label: The Asymptotic, widget: text, required: true }
+                  - { name: wordpress, label: Eeshan’s Blog, widget: text, required: true }
+      - name: books
+        label: Book genres
+        editor: *form
+        file: src/content/settings/books.json
+        fields:
+          - name: genres
+            label: Genres
+            label_singular: genre
+            minimize_collapsed: true
+            collapsed: auto
+            summary: "{{fields.label}}"
+            widget: list
+            min: 1
+            fields: *colors
+          - name: overrides
+            required: false
+            collapsed: auto
+            summary: "{{fields.bookId}} · {{fields.genre}}"
+            minimize_collapsed: true
+            label_singular: assignment
+            label: Genre assignments
+            widget: list
+            fields:
+              - { name: bookId, label: Goodreads Book Id, widget: string, pattern: ['^[1-9][0-9]*$', Enter the numeric Book Id.] }
+              - name: genre
+                label: Genre
+                widget: relation
+                collection: settings
+                file: books
+                value_field: genres.*.key
+                display_fields: [genres.*.label]
+                search_fields: [genres.*.label]
+      - name: taxonomy
+        label: Writing topics
+        editor: *form
+        file: src/content/settings/taxonomy.json
+        fields:
+          - name: writing
+            label: Substack
+            widget: object
+            collapsed: true
+            summary: &topicSummary Topic names, hidden topics and post overrides
+            fields: &topics
+              - { name: aliases, label: Topic names, widget: keyvalue, required: false, hint: Map source slugs to display labels. }
+              - { name: hidden, label: Hidden topic slugs, required: false, widget: list, minimize_collapsed: auto, field: &slug { name: slug, widget: string } }
+              - name: overrides
+                label: Post overrides
+                collapsed: auto
+                summary: "{{fields.slug}}"
+                required: false
+                widget: list
+                fields:
+                  - { name: slug, label: Post slug, widget: string }
+                  - { name: topics, label: Topic slugs, required: false, widget: list, field: *slug }
+          - { name: blog, label: WordPress, widget: object, collapsed: true, summary: *topicSummary, fields: *topics }
+      - name: about
+        label: About biography
+        file: src/content/other/about.mdx
+        format: yaml-frontmatter
+        fields:
+          - { name: title, widget: hidden }
+          - { name: body, label: Biography, widget: markdown, modes: &markdown [raw] }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: false
+    slug: { template: "{{title}}", editable: [create] }
+    summary: "{{title}} · {{kind}}"
+    table_columns: [title, kind, stage, { field: repository, label: GitHub }, { field: hidden, label: Hidden }]
+    field_groups:
+      - name: overview
+        label: Basics
+        fields:
+          - { name: title, label: Project name, widget: string }
+          - { name: repository, label: GitHub repository, widget: select, unique: true, options: [] }
+          - { name: hidden, label: Hide from site, widget: boolean, default: true }
+          - { name: tagline, label: Short summary, widget: string }
+          - name: kind
+            label: Category
+            widget: relation
+            collection: settings
+            file: site
+            value_field: kinds.*.key
+            display_fields: [kinds.*.label]
+            search_fields: [kinds.*.label]
+          - name: stage
+            label: Stage
+            widget: relation
+            collection: settings
+            file: site
+            value_field: stages.*.key
+            display_fields: [stages.*.label]
+            search_fields: [stages.*.label]
+      - name: details
+        label: Details
+        fields:
+          - { name: what, label: Description, widget: text }
+          - &optionalBody { name: body, label: Additional details, widget: markdown, modes: *markdown, required: false }
+          - name: note
+            label: Closing note
+            widget: object
+            required: false
+            collapsed: true
+            summary: "{{fields.label}}"
+            fields:
+              - *label
+              - { name: text, label: Text, widget: text }
+      - name: links
+        label: Links & tools
+        fields:
+          - { name: live, label: Website URL, widget: string, required: false }
+          - { name: npm, label: npm package name, widget: string, required: false }
+          - { name: version, label: Version, widget: string, required: false, hint: Omit the leading v. }
+          - name: stack
+            label: Tools
+            label_singular: tool
+            widget: list
+            min: 1
+            minimize_collapsed: auto
+            field: { name: tool, label: Tool, widget: string }
+      - name: cover
+        label: Media
+        fields:
+          - { name: glyph, label: Cover initials or symbol, widget: string, hint: Shown when there is no poster. }
+          - name: media
+            label: Poster and video files
+            widget: object
+            required: false
+            hint: Use paths starting with /videos/.
+            fields:
+              - { name: poster, label: Poster image, widget: string }
+              - { name: video, label: MP4 video, widget: string, required: false }
+              - { name: webm, label: WebM video, widget: string, required: false }
+
+  - name: experience
+    label: Work and school
+    label_singular: Role or degree
+    folder: src/content/experience
+    extension: mdx
+    format: yaml-frontmatter
+    create: true
+    summary: "{{company}} · {{title}}"
+    table_columns: [company, title, timespan, &orderColumn { field: order, label: Order }]
+    sortable_fields: [&sortOrder { field: order, default_sort: asc }, company, title, type]
+    field_groups:
+      - name: overview
+        label: Basics
+        fields:
+          - name: type
+            label: Section
+            widget: select
+            options:
+              - { label: Work, value: work }
+              - { label: School, value: education }
+          - { name: company, label: Employer or school, widget: string }
+          - { name: title, label: Role or degree, widget: string }
+          - { name: timespan, label: Dates, widget: string }
+          - &order { name: order, label: Display order, widget: number, value_type: int, hint: Lower numbers appear first. }
+      - name: details
+        label: Details
+        fields:
+          - { name: description, label: Description, widget: text, required: false }
+          - *optionalBody
+          - { name: logo, label: Logo filename, widget: string, required: false, hint: Enter only the filename from /logos/. }
+
+  - name: impact
+    label: Recognition
+    label_singular: Recognition group
+    folder: src/content/impact
+    extension: mdx
+    format: yaml-frontmatter
+    create: true
+    editor: *form
+    table_columns: [title, { field: visible, label: Visible }, *orderColumn]
+    sortable_fields: [*sortOrder, title, visible]
+    fields:
+      - { name: title, label: Group heading, widget: string }
+      - { name: icon, widget: hidden }
+      - { name: visible, label: Show on site, widget: boolean, default: false }
+      - *order
+      - name: items
+        label: Entries
+        label_singular: entry
+        widget: list
+        collapsed: auto
+        summary: "{{fields.text}}"
+        fields:
+          - { name: text, label: Title, widget: string }
+          - { name: meta, label: Additional context, widget: string, required: false }
+          - { name: link, label: Link URL, widget: string, required: false }
+          - { name: linkType, widget: hidden }

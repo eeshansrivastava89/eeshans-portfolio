@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Portfolio editor</title>
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+    <style>
+      body { margin: 0; }
+      /* Match collection counts to their readable sidebar labels. */
+      #nc-root [role="treeitem"] .count { color: inherit; }
+      /* Sveltia also renders a Git sign-in button. Only offer the folder picker. */
+      .app-frame .inner > .buttons > .primary ~ .secondary { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="nc-root" role="region" aria-label="Portfolio editor"></div>
+    <script type="module" src="/cms/editor.js"></script>
+  </body>
+</html>
